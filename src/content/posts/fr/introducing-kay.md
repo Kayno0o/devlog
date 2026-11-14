@@ -380,7 +380,7 @@ Indiquez à Bun une fois pour toutes où vit le scope `@kaynooo`, dans `~/.bunfi
 Puis lancez un projet :
 
 ```sh
-bunx -p @kaynooo/kayjs kay new my-app
+bunx -p @kayjs/kay kay new my-app
 cd my-app
 bun install
 bun run dev

@@ -388,7 +388,7 @@ Tell Bun where the `@kaynooo` scope lives once, in `~/.bunfig.toml`:
 Then start a project:
 
 ```sh
-bunx -p @kaynooo/kayjs kay new my-app
+bunx -p @kayjs/kay kay new my-app
 cd my-app
 bun install
 bun run dev
