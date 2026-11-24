@@ -5,29 +5,31 @@
   "scripts": {
     "dev": "kay dev",
     "build": "kay build --static",
-    "check": "kay check --deny-warnings",
-    "lint": "kay lint --cache",
-    "lint:fix": "kay lint --fix --cache",
-    "fmt": "kay fmt",
+    "start": "kay start",
+    "check": "kay check",
     "test": "bun test"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "elysia": "^1.4.31",
-    "kay": "npm:@kayjs/kay@~1.104.2",
+    "@kayjs/content": "^2.0.0-alpha.4",
+    "@kayjs/i18n": "^2.0.0-alpha.4",
+    "@kayjs/icons": "^2.0.0-alpha.4",
+    "@kayjs/images": "^2.0.0-alpha.4",
+    "@kayjs/seo": "^2.0.0-alpha.4",
+    "@kayjs/tailwind": "^2.0.0-alpha.4",
+    "kay": "npm:@kayjs/kay@^2.0.0-alpha.4",
     "shiki": "^4.5.0"
   },
   "devDependencies": {
     "@iconify-json/simple-icons": "^1.2.99",
     "@iconify-json/tabler": "^1.2.41",
-    "@kaynooo/eslint": "8.0.3",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.4",
     "axe-core": "^4.14.0",
     "bun-plugin-tailwind": "^0.1.2",
     "playwright-core": "1.62.0",
     "tailwindcss": "^4.3.3",
-    "typescript7": "npm:typescript@^7.0.2"
+    "typescript": "^6.0.3"
   }
 }

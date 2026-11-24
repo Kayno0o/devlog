@@ -1,5 +1,14 @@
 {
-  "extends": "kay/tsconfig.json",
-  "include": ["src", "tests", "*.config.ts", ".kay/types", "bench/llm", "bench/synthetic-loc.ts"],
-  "exclude": ["bench/llm/starters"]
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "kay",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src", "kay.config.ts"]
 }

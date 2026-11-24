@@ -1,19 +1,14 @@
-import type { Static } from 'kay'
-import { s } from 'kay'
-
 // the copy a post is shared with, written with the post and sent by the poster once it is live
-export const social = s.Object({
-  x: s.String(),
-  bluesky: s.String(),
-  mastodon: s.String(),
-  reddit: s.Optional(s.Object({
-    title: s.String(),
-    body: s.Optional(s.String()),
-    subreddits: s.Array(s.String()),
-  })),
-})
-
-export type Social = Static<typeof social>
+export interface Social {
+  x: string
+  bluesky: string
+  mastodon: string
+  reddit?: {
+    title: string
+    body?: string | undefined
+    subreddits: string[]
+  } | undefined
+}
 
 // the poster adds the post's link itself: in a reply on X, as a card on Bluesky, after the text on Mastodon, where a link counts 23
 const limits = { x: 280, bluesky: 300, mastodon: 500 - 24, redditTitle: 300 }

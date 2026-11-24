@@ -1,6 +1,0 @@
----
-import './embed.css'
-
-const { src, title } = props<{ src: string, title: string }>()
----
-iframe.embed(src={src} title={title} loading="lazy")

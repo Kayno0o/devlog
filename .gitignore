@@ -1,5 +1,6 @@
 node_modules
 .kay
+.kay-cache
 .eslintcache
 dist
 .env

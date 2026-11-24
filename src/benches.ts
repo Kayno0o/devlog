@@ -1,4 +1,4 @@
-import { t } from 'kay/i18n'
+import { t } from './i18n'
 
 const synthetic = { date: '2026-10-28' }
 
@@ -17,8 +17,8 @@ export const benches = {
 
 export type BenchId = keyof typeof benches
 
-export function benchSource(id: BenchId, detail: string | undefined): string {
+export function benchSource(locale: string, id: BenchId, detail: string | undefined): string {
   const bench: { date?: string } = benches[id]
 
-  return [t(`benches.${id}`), detail, bench.date].filter(Boolean).join(', ')
+  return [t(locale, `benches.${id}`), detail, bench.date].filter(Boolean).join(', ')
 }

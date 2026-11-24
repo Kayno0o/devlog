@@ -1,6 +1,4 @@
-import { defineMessages } from 'kay/i18n'
-
-export default defineMessages({
+export default {
   site: {
     skipLink: 'Skip to main content',
   },
@@ -92,4 +90,4 @@ export default defineMessages({
     title: 'Nothing here',
     back: 'Back to the posts',
   },
-})
+} as const

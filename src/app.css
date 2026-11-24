@@ -1,13 +1,12 @@
 @import 'tailwindcss';
 
-/* Classes live in the templates: the words of the scripts, posts and benchmark files would only add utilities no page uses. */
-@source not './**/*.{ts,md}';
-@source not '../{bench,tests,public}';
-@source not '../*.{md,ts}';
+/* Always scan src/ even when invoked from a parent repo where bench-sites/ is gitignored; exclude Markdown & public demos. */
+@source './';
+@source not './content';
+@source not '../public';
 /* public/post.js adds it, which the build cannot see. */
 @source inline('in-view');
 
-/* The orbit apps' sky: one ground, boxes a step up from it framed by a hairline, kay's amber as the one accent. Light mode is a printed star atlas, and light-dark() follows the reader's color scheme with no script. */
 @theme {
   --color-base: light-dark(#eef1f6, #090c13);
   --color-surface: light-dark(#e4e9f1, #10141e);
@@ -17,7 +16,6 @@
   --color-muted: light-dark(#566176, #7f889c);
   --color-border: color-mix(in srgb, var(--color-text) 11%, transparent);
   --color-border-strong: color-mix(in srgb, var(--color-text) 20%, transparent);
-  /* The text accent darkens to AA on the light ground; marks and bars, which need 3:1 only, keep a brighter amber. */
   --color-accent: light-dark(#95580a, #f5b83d);
   --color-accent-fill: light-dark(#b8730a, #f5b83d);
   --color-star: light-dark(#141b2b, #ffffff);
@@ -41,31 +39,87 @@
 
   html {
     scroll-padding-top: 5rem;
+    background-color: var(--color-base);
   }
 
   body {
-    @apply isolate flex min-h-screen flex-col bg-base font-sans text-text antialiased;
+    @apply isolate flex min-h-screen flex-col font-sans text-text antialiased;
+    background-color: transparent;
   }
 
-  /* The stars sit on a fixed layer of their own, painted once, as the orbit shell's do: a fixed page background repaints the whole viewport on every scroll frame. */
+  /* Fixed non-repeating Poisson-scattered starfield painted once above html's ground and behind page content. */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    background-repeat: no-repeat;
     background-image:
-      radial-gradient(circle at 23px 41px, color-mix(in srgb, var(--color-star) 32%, transparent) 0.7px, transparent 1.3px),
-      radial-gradient(circle at 131px 97px, color-mix(in srgb, var(--color-star) 18%, transparent) 0.6px, transparent 1.2px),
-      radial-gradient(circle at 79px 157px, color-mix(in srgb, var(--color-star-cool) 24%, transparent) 0.6px, transparent 1.2px),
-      radial-gradient(circle at 211px 29px, color-mix(in srgb, var(--color-star) 14%, transparent) 0.6px, transparent 1.2px),
-      radial-gradient(circle at 53px 223px, color-mix(in srgb, var(--color-star-warm) 26%, transparent) 0.7px, transparent 1.3px),
-      radial-gradient(circle at 167px 181px, color-mix(in srgb, var(--color-star) 12%, transparent) 0.5px, transparent 1.1px),
-      radial-gradient(circle at 293px 113px, color-mix(in srgb, var(--color-star-cool) 28%, transparent) 0.8px, transparent 1.4px),
-      radial-gradient(circle at 37px 311px, color-mix(in srgb, var(--color-star) 16%, transparent) 0.6px, transparent 1.2px),
-      radial-gradient(circle at 389px 359px, color-mix(in srgb, var(--color-star) 36%, transparent) 0.9px, transparent 1.5px),
-      radial-gradient(circle at 101px 433px, color-mix(in srgb, var(--color-star-cool) 20%, transparent) 0.6px, transparent 1.2px);
-    background-size: 173px 173px, 173px 173px, 173px 173px, 241px 241px, 241px 241px, 241px 241px, 337px 337px, 337px 337px, 461px 461px, 461px 461px;
+      radial-gradient(circle at 89.3% 83.7%, light-dark(rgb(20 27 43 / 0.26), rgb(255 255 255 / 0.32)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 49.6% 39%, light-dark(rgb(20 27 43 / 0.31), rgb(255 255 255 / 0.38)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 48.4% 26.1%, light-dark(rgb(120 80 20 / 0.24), rgb(255 232 198 / 0.29)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 83.8% 54.5%, light-dark(rgb(40 60 120 / 0.15), rgb(200 214 255 / 0.18)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 34.9% 8.6%, light-dark(rgb(20 27 43 / 0.24), rgb(255 255 255 / 0.29)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 33.4% 36.6%, light-dark(rgb(120 80 20 / 0.2), rgb(255 232 198 / 0.24)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 41% 12.9%, light-dark(rgb(20 27 43 / 0.16), rgb(255 255 255 / 0.2)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 33.3% 59.4%, light-dark(rgb(20 27 43 / 0.42), rgb(255 255 255 / 0.51)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 80.9% 43.9%, light-dark(rgb(20 27 43 / 0.3), rgb(255 255 255 / 0.36)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 46.3% 64.2%, light-dark(rgb(20 27 43 / 0.2), rgb(255 255 255 / 0.24)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 73.9% 34.8%, light-dark(rgb(20 27 43 / 0.3), rgb(255 255 255 / 0.37)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 73.8% 17.4%, light-dark(rgb(20 27 43 / 0.43), rgb(255 255 255 / 0.52)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 31.2% 97.1%, light-dark(rgb(120 80 20 / 0.28), rgb(255 232 198 / 0.34)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 93.2% 7.1%, light-dark(rgb(20 27 43 / 0.37), rgb(255 255 255 / 0.45)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 17.5% 9.5%, light-dark(rgb(40 60 120 / 0.31), rgb(200 214 255 / 0.38)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 43.4% 85.9%, light-dark(rgb(20 27 43 / 0.4), rgb(255 255 255 / 0.49)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 51.3% 50.5%, light-dark(rgb(40 60 120 / 0.16), rgb(200 214 255 / 0.19)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 97.7% 46.1%, light-dark(rgb(40 60 120 / 0.23), rgb(200 214 255 / 0.28)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 67.4% 20.8%, light-dark(rgb(40 60 120 / 0.31), rgb(200 214 255 / 0.38)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 72.5% 58.8%, light-dark(rgb(20 27 43 / 0.2), rgb(255 255 255 / 0.24)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 82.4% 26.4%, light-dark(rgb(20 27 43 / 0.29), rgb(255 255 255 / 0.35)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 2% 91.6%, light-dark(rgb(20 27 43 / 0.34), rgb(255 255 255 / 0.41)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 18.2% 42.9%, light-dark(rgb(40 60 120 / 0.3), rgb(200 214 255 / 0.37)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 82.4% 35.7%, light-dark(rgb(40 60 120 / 0.25), rgb(200 214 255 / 0.31)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 9.2% 11.4%, light-dark(rgb(20 27 43 / 0.16), rgb(255 255 255 / 0.2)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 21.3% 86.5%, light-dark(rgb(20 27 43 / 0.16), rgb(255 255 255 / 0.2)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 1.7% 98.9%, light-dark(rgb(40 60 120 / 0.28), rgb(200 214 255 / 0.34)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 59.7% 17.2%, light-dark(rgb(20 27 43 / 0.28), rgb(255 255 255 / 0.34)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 3.9% 73.5%, light-dark(rgb(20 27 43 / 0.14), rgb(255 255 255 / 0.17)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 20.9% 19%, light-dark(rgb(40 60 120 / 0.18), rgb(200 214 255 / 0.22)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 50.6% 80.8%, light-dark(rgb(40 60 120 / 0.39), rgb(200 214 255 / 0.47)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 41.6% 73.5%, light-dark(rgb(20 27 43 / 0.23), rgb(255 255 255 / 0.28)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 39.7% 23.9%, light-dark(rgb(120 80 20 / 0.13), rgb(255 232 198 / 0.16)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 26.5% 91.8%, light-dark(rgb(120 80 20 / 0.2), rgb(255 232 198 / 0.24)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 18% 92.5%, light-dark(rgb(40 60 120 / 0.14), rgb(200 214 255 / 0.17)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 57.3% 74.5%, light-dark(rgb(20 27 43 / 0.36), rgb(255 255 255 / 0.44)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 38.6% 55%, light-dark(rgb(40 60 120 / 0.26), rgb(200 214 255 / 0.32)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 55.4% 3.3%, light-dark(rgb(20 27 43 / 0.3), rgb(255 255 255 / 0.36)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 15.5% 53.7%, light-dark(rgb(40 60 120 / 0.19), rgb(200 214 255 / 0.23)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 98.8% 31.4%, light-dark(rgb(20 27 43 / 0.4), rgb(255 255 255 / 0.49)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 90.1% 37.3%, light-dark(rgb(120 80 20 / 0.2), rgb(255 232 198 / 0.25)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 23.6% 34.6%, light-dark(rgb(40 60 120 / 0.34), rgb(200 214 255 / 0.42)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 30.9% 72.7%, light-dark(rgb(20 27 43 / 0.24), rgb(255 255 255 / 0.29)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 6.3% 30%, light-dark(rgb(120 80 20 / 0.35), rgb(255 232 198 / 0.43)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 15.3% 81.5%, light-dark(rgb(20 27 43 / 0.39), rgb(255 255 255 / 0.48)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 93% 74.4%, light-dark(rgb(40 60 120 / 0.41), rgb(200 214 255 / 0.5)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 38.5% 44.1%, light-dark(rgb(20 27 43 / 0.38), rgb(255 255 255 / 0.46)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 2.6% 61.3%, light-dark(rgb(120 80 20 / 0.19), rgb(255 232 198 / 0.23)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 28.9% 51.5%, light-dark(rgb(20 27 43 / 0.28), rgb(255 255 255 / 0.34)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 9.9% 20.5%, light-dark(rgb(40 60 120 / 0.26), rgb(200 214 255 / 0.32)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 2.2% 46.3%, light-dark(rgb(20 27 43 / 0.35), rgb(255 255 255 / 0.43)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 52.8% 17.1%, light-dark(rgb(120 80 20 / 0.25), rgb(255 232 198 / 0.3)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 31% 21.1%, light-dark(rgb(20 27 43 / 0.36), rgb(255 255 255 / 0.44)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 70.6% 89.6%, light-dark(rgb(120 80 20 / 0.15), rgb(255 232 198 / 0.18)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 75.4% 77.3%, light-dark(rgb(20 27 43 / 0.27), rgb(255 255 255 / 0.33)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 9% 3.6%, light-dark(rgb(20 27 43 / 0.41), rgb(255 255 255 / 0.5)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 22.5% 53.6%, light-dark(rgb(20 27 43 / 0.39), rgb(255 255 255 / 0.48)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 81.4% 12.2%, light-dark(rgb(20 27 43 / 0.22), rgb(255 255 255 / 0.27)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 61.1% 81.5%, light-dark(rgb(40 60 120 / 0.18), rgb(200 214 255 / 0.22)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 70.4% 66.3%, light-dark(rgb(40 60 120 / 0.16), rgb(200 214 255 / 0.19)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 20% 61%, light-dark(rgb(20 27 43 / 0.33), rgb(255 255 255 / 0.4)) 0.7px, transparent 1.4px),
+      radial-gradient(circle at 19.7% 2.8%, light-dark(rgb(20 27 43 / 0.32), rgb(255 255 255 / 0.39)) 0.9px, transparent 1.6px),
+      radial-gradient(circle at 91% 49.9%, light-dark(rgb(20 27 43 / 0.35), rgb(255 255 255 / 0.43)) 1.15px, transparent 1.85px),
+      radial-gradient(circle at 8.3% 48.9%, light-dark(rgb(120 80 20 / 0.16), rgb(255 232 198 / 0.2)) 0.7px, transparent 1.4px);
   }
 
   :is(h1, h2, h3) {
@@ -82,20 +136,18 @@
 }
 
 @layer components {
-  /* A small uppercase caption in mono: section names, units, the contents title. */
   .label {
     @apply font-mono text-xs tracking-[0.08em] text-muted uppercase;
   }
 
   .tag {
-    @apply rounded-sm border border-border-strong px-1.5 font-mono text-xs text-subtext;
+    @apply rounded-sm border border-border-strong px-1.5 py-0.5 font-mono text-xs text-subtext;
   }
 
   .tag-kay {
     @apply border-accent/45 text-accent;
   }
 
-  /* The header's K_ prompt, its cursor blinking where motion is welcome. */
   .brand-mark {
     @apply inline-flex size-7 items-center justify-center rounded border border-border-strong bg-surface font-mono text-sm;
 
@@ -117,7 +169,7 @@
   }
 
   .skip-link {
-    @apply absolute top-0 left-0 z-100 -translate-y-full bg-base px-2 py-1 text-accent transition-transform focus:translate-y-0;
+    @apply absolute top-0 left-0 z-100 inline-flex min-h-11 -translate-y-full items-center bg-base px-3 py-1 text-accent transition-transform focus:translate-y-0;
   }
 
   .prose {
@@ -133,7 +185,6 @@
       & a {
         @apply relative no-underline hover:underline;
 
-        /* kay links each heading to itself; the mark shows the link is there. */
         &::before {
           @apply absolute right-full pr-2 text-accent opacity-0;
 
@@ -169,5 +220,334 @@
     & li::marker {
       @apply text-muted;
     }
+
+    & blockquote {
+      @apply border-l-2 border-accent pl-4 text-subtext;
+    }
+
+    & hr {
+      @apply my-10 border-border;
+    }
+
+    & :not(pre) > code {
+      @apply rounded-sm border border-border bg-surface-strong px-1 py-px font-mono text-[0.875em];
+    }
+
+    & pre {
+      @apply overflow-x-auto rounded border border-border p-4 font-mono text-sm leading-relaxed;
+
+      background-color: var(--color-surface) !important;
+
+      &[data-language]::before {
+        @apply mb-3 block font-mono text-xs text-muted;
+
+        content: attr(data-language);
+      }
+    }
+
+    & > table {
+      @apply block w-full overflow-x-auto text-sm tabular-nums;
+
+      & :is(th, td) {
+        @apply border-b border-border px-3 py-2 text-left;
+      }
+
+      & th {
+        @apply font-semibold;
+      }
+    }
+
+    & img {
+      @apply rounded;
+    }
+
+    & :is(.chart, .stats, .note, .tabs, .embed) {
+      @apply my-8;
+    }
+
+    & .note > * + * {
+      @apply mt-2;
+    }
+
+    & .tab-panel > pre:first-child {
+      @apply rounded-tl-none;
+    }
+  }
+
+  /* Timeline (home page) */
+  .timeline-entry {
+    @apply grid gap-x-3;
+
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+
+    @variant sm {
+      grid-template-columns: 7.5rem 1.5rem minmax(0, 1fr);
+    }
+  }
+
+  .timeline-when {
+    @apply col-start-2 row-start-1 flex gap-3 pt-5 font-mono text-sm text-muted tabular-nums sm:flex-col sm:gap-0 sm:py-6 sm:text-right;
+
+    @variant sm {
+      grid-column-start: 1;
+    }
+
+    & time {
+      @apply text-subtext;
+    }
+  }
+
+  .timeline-rail {
+    @apply relative col-start-1 row-span-2 row-start-1;
+
+    @variant sm {
+      grid-column-start: 2;
+      grid-row-end: span 1;
+    }
+
+    &::before {
+      @apply absolute inset-y-0 left-1/2 w-px bg-border-strong;
+
+      content: '';
+    }
+  }
+
+  .timeline-entry:first-child .timeline-rail::before {
+    @apply top-7 sm:top-8;
+  }
+
+  .timeline-entry:last-child .timeline-rail::before {
+    @apply bottom-[calc(100%-1.75rem)] sm:bottom-[calc(100%-2rem)];
+  }
+
+  .timeline-node {
+    @apply absolute top-6 left-1/2 size-2.5 -translate-x-1/2 rounded-full border-[1.5px] border-subtext bg-base sm:top-7;
+  }
+
+  .timeline-node-kay {
+    @apply border-accent-fill bg-accent-fill;
+  }
+
+  .timeline-post {
+    @apply col-start-2 block border-b border-border pt-1 pb-6 no-underline sm:py-6;
+
+    @variant sm {
+      grid-column-start: 3;
+    }
+  }
+
+  .timeline-entry:last-child .timeline-post {
+    @apply border-b-0;
+  }
+
+  /* Orbit graphic */
+  .orbit {
+    @apply relative size-80 shrink-0;
+
+    & svg {
+      @apply absolute inset-0 size-full;
+    }
+
+    & .orbit-body {
+      @apply absolute top-0 left-0 rounded-full bg-text;
+
+      offset-rotate: 0deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit .orbit-body {
+      animation: orbit var(--period) linear infinite;
+      animation-delay: var(--start);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      offset-distance: 100%;
+    }
+  }
+
+  /* BarChart & BenchTable */
+  .chart {
+    --framework-kay: var(--color-accent-fill);
+    --framework-svelte: #ff3e00;
+    --framework-solid: light-dark(#446b9e, #76b3e1);
+    --framework-astro: light-dark(#e5317a, #f38ba8);
+    --framework-next: var(--color-text);
+    --framework-nuxt: #00dc82;
+  }
+
+  .chart-bar {
+    @apply h-3 min-w-0.5 rounded-r;
+
+    background-color: color-mix(in oklab, var(--color-muted) 65%, var(--tint, var(--color-muted)));
+  }
+
+  .chart-bar-highlight {
+    background-color: var(--color-accent-fill);
+  }
+
+  .chart-range {
+    @apply relative h-3 min-w-0.5 rounded-r;
+
+    background-color: color-mix(in oklab, var(--color-muted) 30%, transparent);
+  }
+
+  .chart-range > .chart-bar {
+    @apply h-full;
+  }
+
+  .chart-range-tick {
+    @apply absolute -inset-y-1 -ml-px w-0.5 rounded-full bg-text;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .chart-bar:not(.chart-range > *),
+    .chart-range {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--row) * 80ms);
+    }
+
+    .chart:not(.in-view) :is(.chart-bar:not(.chart-range > *), .chart-range) {
+      width: 0 !important;
+    }
+  }
+
+  /* Embed */
+  .embed {
+    @apply block h-[36rem] w-full rounded;
+  }
+
+  /* Tabs (pure CSS radio buttons, zero JS) */
+  .tabs {
+    @apply flex flex-wrap gap-x-1;
+
+    & > .tab-label {
+      @apply cursor-pointer rounded-t border border-b-0 border-transparent px-3 py-1 font-mono text-xs text-muted hover:text-text;
+    }
+
+    & > .tab-input:checked + .tab-label {
+      @apply border-border bg-surface text-text;
+    }
+
+    & > .tab-input:focus-visible + .tab-label {
+      @apply outline-2 outline-offset-2 outline-accent;
+    }
+
+    & > .tab-panel {
+      @apply order-1 hidden w-full;
+
+      & > * + * {
+        @apply mt-5;
+      }
+    }
+
+    & > .tab-input:checked + .tab-label + .tab-panel {
+      @apply block;
+    }
+  }
+
+  /* Table of contents */
+  .toc {
+    @apply mb-10 xl:absolute xl:inset-y-0 xl:left-full xl:mb-0 xl:ml-12 xl:w-52;
+  }
+
+  .toc-list {
+    @apply rounded border border-border bg-surface p-4 text-sm xl:sticky xl:top-24 xl:rounded-none xl:border-0 xl:bg-transparent xl:p-0;
+
+    & ol {
+      @apply flex flex-col border-l border-border-strong;
+    }
+
+    & a {
+      @apply relative block py-1 pl-4 leading-snug text-muted no-underline hover:text-text;
+    }
+
+    & a[aria-current] {
+      @apply text-text;
+
+      &::before {
+        @apply absolute top-[0.6rem] -left-1 size-[7px] rounded-full bg-accent-fill;
+
+        content: '';
+      }
+    }
+  }
+
+  /* Post image gallery */
+  .gallery-open {
+    @apply block w-full cursor-zoom-in;
+  }
+
+  .gallery {
+    @apply m-0 h-dvh max-h-none w-full max-w-none bg-base p-4 text-text;
+
+    &[open] {
+      @apply flex flex-col gap-4;
+    }
+  }
+
+  .gallery-figure {
+    @apply flex min-h-0 flex-1 cursor-zoom-out flex-col items-center justify-center gap-3;
+
+    & img {
+      @apply h-auto max-h-[calc(100dvh-8rem)] w-auto max-w-full rounded border border-border;
+    }
+
+    & figcaption {
+      @apply max-w-2xl text-center text-sm text-subtext;
+    }
+  }
+
+  .gallery-bar {
+    @apply flex items-center justify-center gap-2;
+
+    & button {
+      @apply inline-flex rounded border border-border p-2 text-subtext hover:bg-surface hover:text-text;
+    }
+  }
+
+  .gallery-count {
+    @apply min-w-16 text-center font-mono text-sm text-muted tabular-nums;
+  }
+
+  .gallery-close {
+    @apply ml-4;
+  }
+}
+
+html:has(.gallery[open]) {
+  overflow: hidden;
+}
+
+/* Minimum WCAG / touch tap targets for standalone nav, footer, TOC, and note controls */
+header nav a,
+footer ul a,
+article > a,
+article > footer a,
+.prose li > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.note > summary {
+  min-height: 28px;
+}
+
+@media (max-width: 600px) {
+  header nav a,
+  footer ul a,
+  article > a,
+  article > footer a,
+  .prose li > a:only-child,
+  .toc-list a,
+  .note > summary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .toc-list a {
+    display: flex;
+    align-items: center;
   }
 }

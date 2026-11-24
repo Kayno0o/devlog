@@ -1,19 +1,25 @@
-import type { KayExtension } from 'kay/server'
-import { brotliCompressSync } from 'node:zlib'
+import type { KayPlugin } from 'kay/server'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
 
-const slot = '<span data-page-weight></span>'
-const tag = /<(img|script|link)\b[^>]*>/g
-const src = /\bsrc="([^"]+)"/
-const href = /\bhref="([^"]+)"/
-const rel = /\brel="([^"]+)"/
-const type = /\btype="([^"]+)"/
-const compressed = /\.(?:css|m?js|svg|json|xml|txt|html)$/
-// what a browser fetches on a first visit; touch icons, the manifest and feeds wait for the visitor to ask
-const fetchedRels = new Set(['stylesheet', 'modulepreload'])
-const javascriptTypes = new Set(['module', 'text/javascript'])
-// The line in the page's language, English for any other.
-const english = { label: 'This page: ', unit: ' KB', noJavascript: ', no JavaScript' }
-const lines = new Map([['en', english], ['fr', { label: 'Cette page\u00A0: ', unit: '\u00A0Ko', noJavascript: ', sans JavaScript' }]])
+const BROTLI_OPTS = { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } }
+
+const SLOT_RE = /<span\b[^>]*\bdata-page-weight(?:="")?[^>]*><\/span>/
+const TAG_RE = /<(img|script|link)\b[^>]*>/g
+const SRC_RE = /\bsrc="([^"]+)"/
+const HREF_RE = /\bhref="([^"]+)"/
+const REL_RE = /\brel="([^"]+)"/
+const TYPE_RE = /\btype="([^"]+)"/
+const COMPRESSED_RE = /\.(?:css|m?js|svg|json|xml|txt|html)$/
+const FETCHED_RELS = new Set(['stylesheet', 'modulepreload'])
+const JS_TYPES = new Set(['module', 'text/javascript'])
+
+const ENGLISH = { label: 'This page: ', unit: ' KB', noJavascript: ', no JavaScript' }
+const LINES = new Map([
+  ['en', ENGLISH],
+  ['fr', { label: 'Cette page\u00A0: ', unit: '\u00A0Ko', noJavascript: ', sans JavaScript' }],
+])
 
 function linkedUrls(html: string): { urls: Set<string>, javascript: boolean } {
   const urls = new Set<string>()
@@ -21,72 +27,96 @@ function linkedUrls(html: string): { urls: Set<string>, javascript: boolean } {
   let svgIcon: string | undefined
   let javascript = false
 
-  for (const [element, name] of html.matchAll(tag)) {
+  for (const [element, name] of html.matchAll(TAG_RE)) {
     if (name === 'link') {
-      const url = href.exec(element)?.[1]
-      const relation = rel.exec(element)?.[1] ?? ''
-
+      const url = HREF_RE.exec(element)?.[1]
+      const relation = REL_RE.exec(element)?.[1] ?? ''
       if (url !== undefined && relation === 'icon') {
         icons.push(url)
-        svgIcon ??= type.exec(element)?.[1] === 'image/svg+xml' ? url : undefined
+        svgIcon ??= TYPE_RE.exec(element)?.[1] === 'image/svg+xml' ? url : undefined
       }
-      else if (url !== undefined && fetchedRels.has(relation)) {
+      else if (url !== undefined && FETCHED_RELS.has(relation)) {
         urls.add(url)
       }
-
       continue
     }
 
     if (name === 'script') {
-      const scriptType = type.exec(element)?.[1]
-
-      javascript ||= scriptType === undefined || javascriptTypes.has(scriptType)
+      const scriptType = TYPE_RE.exec(element)?.[1]
+      javascript ||= scriptType === undefined || JS_TYPES.has(scriptType)
     }
 
-    const url = src.exec(element)?.[1]
-
-    if (url !== undefined) {
+    const url = SRC_RE.exec(element)?.[1]
+    if (url !== undefined)
       urls.add(url)
-    }
   }
 
-  // a browser drawing SVG icons fetches the SVG one alone; the others are for browsers that do not
-  for (const icon of svgIcon === undefined ? icons : [svgIcon]) {
+  for (const icon of svgIcon === undefined ? icons : [svgIcon])
     urls.add(icon)
-  }
 
   return { urls, javascript }
 }
 
-// Text goes out brotli, as kay and nginx compress it; an image or an icon goes out as it is.
-async function servedSize(path: string): Promise<number> {
-  const bytes = await Bun.file(path).bytes()
-
-  return compressed.test(path) ? brotliCompressSync(bytes).length : bytes.length
-}
-
-function line(bytes: number, javascript: boolean, locale: string): string {
-  const text = lines.get(locale) ?? english
+function formatLine(bytes: number, javascript: boolean, locale: string): string {
+  const text = LINES.get(locale) ?? ENGLISH
   const size = `${(bytes / 1024).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${text.unit}`
-
-  return `<span data-page-weight>${text.label}${size}${javascript ? '' : text.noJavascript}.</span>`
+  return `<span class="font-mono" data-page-weight>${text.label}${size}${javascript ? '' : text.noJavascript}.</span>`
 }
 
-// Fills the footer's slot with what a first visit downloads as served: the page and every file it fetches, each once.
-export const pageWeight: KayExtension = {
-  name: 'page-weight',
-  async transformPage({ html, file, locale }) {
-    if (!html.includes(slot)) {
-      return html
+export function pageWeight(): KayPlugin {
+  let rootDir = ''
+  let outDir = ''
+  let assetPrefix = '/_kay'
+  const sizeCache = new Map<string, number>()
+
+  async function servedSize(path: string): Promise<number> {
+    const cached = sizeCache.get(path)
+    if (cached !== undefined)
+      return cached
+    const bytes = await Bun.file(path).bytes()
+    const size = COMPRESSED_RE.test(path) ? brotliCompressSync(bytes, BROTLI_OPTS).length : bytes.length
+    sizeCache.set(path, size)
+    return size
+  }
+
+  function resolveUrl(url: string): string | undefined {
+    if (!outDir || !url.startsWith('/'))
+      return undefined
+    if (url.startsWith(`${assetPrefix}/`)) {
+      const candidate = join(outDir, 'client', url.slice(assetPrefix.length + 1))
+      return existsSync(candidate) ? candidate : undefined
     }
+    const pub = join(outDir, 'public', url.slice(1))
+    if (existsSync(pub))
+      return pub
+    if (rootDir) {
+      const srcPub = join(rootDir, 'public', url.slice(1))
+      if (existsSync(srcPub))
+        return srcPub
+    }
+    return undefined
+  }
 
-    const { urls, javascript } = linkedUrls(html)
-    const paths = await Promise.all([...urls].map(async url => file(url)))
-    const sizes = await Promise.all(paths.filter(path => path !== undefined).map(async path => servedSize(path)))
-    const linked = sizes.reduce((sum, size) => sum + size, 0)
-    // measured once more with the line in place, which it adds a few bytes to
-    const estimate = html.replace(slot, () => line(brotliCompressSync(html).length + linked, javascript, locale))
+  return {
+    name: 'page-weight',
+    build(ctx) {
+      rootDir = ctx.root
+      outDir = ctx.outDir
+      assetPrefix = ctx.assetPrefix
+      sizeCache.clear()
+    },
+    async transformHtml(html, ctx) {
+      if (!SLOT_RE.test(html))
+        return html
 
-    return html.replace(slot, () => line(brotliCompressSync(estimate).length + linked, javascript, locale))
-  },
+      const locale = String(ctx.locals.locale ?? 'en')
+      const { urls, javascript } = linkedUrls(html)
+      const paths = [...urls].map(resolveUrl).filter((p): p is string => p !== undefined)
+      const sizes = await Promise.all(paths.map(servedSize))
+      const linked = sizes.reduce((sum, size) => sum + size, 0)
+
+      const estimate = html.replace(SLOT_RE, () => formatLine(brotliCompressSync(html, BROTLI_OPTS).length + linked, javascript, locale))
+      return html.replace(SLOT_RE, () => formatLine(brotliCompressSync(estimate, BROTLI_OPTS).length + linked, javascript, locale))
+    },
+  }
 }
