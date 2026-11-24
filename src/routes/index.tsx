@@ -1,18 +1,18 @@
 import type { ContentEntry } from '@kayjs/content'
 import type { RequestContext } from 'kay/server'
-import type { PostMetaData } from '../posts-meta'
+import type { PostMetaData } from '../content'
 import { Head } from 'kay'
 import github from '~icons/simple-icons/github'
 import { IconLink } from '../components/IconLink'
 import { Orbit } from '../components/Orbit'
-import { postsMeta } from '../posts-meta'
+import { posts } from '../content'
 import { formatDate, resolveLocale, richText, t } from '../i18n'
 
 export const prerender = true
 
 export function load(ctx: RequestContext): { locale: string, entries: ContentEntry<PostMetaData>[] } {
   const locale = resolveLocale(ctx.locals.locale)
-  return { locale, entries: postsMeta.all(locale) }
+  return { locale, entries: posts.all(locale) }
 }
 
 export default function HomePage({ data }: { data: { locale: string, entries: ContentEntry<PostMetaData>[] } }) {

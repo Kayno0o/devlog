@@ -1,49 +1,108 @@
+import type { StandardSchemaV1 } from 'kay/server'
 import { existsSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { defineCollection } from '@kayjs/content'
-import { optimizeImageFile } from '@kayjs/images'
-import { BarChart } from './components/BarChart'
-import { BenchTable } from './components/BenchTable'
-import { Embed } from './components/Embed'
-import { Note } from './components/Note'
-import { Stats } from './components/Stats'
-import { Tab } from './components/Tab'
-import { Tabs } from './components/Tabs'
-import { highlight } from './highlight'
-import { type PostMetaData, postSchema, PROJECT_ROOT } from './posts-meta'
 
-export type { PostMetaData } from './posts-meta'
-export { PROJECT_ROOT } from './posts-meta'
+export interface PostMetaData {
+  title: string
+  description: string
+  date: Date
+  updated?: Date | undefined
+  tags: string[]
+  draft?: boolean | undefined
+}
+
+function findRoot(): string {
+  for (const candidate of [
+    resolve(import.meta.dir, '..'),
+    resolve(import.meta.dir, '../..'),
+    resolve(import.meta.dir, '../../..'),
+    process.cwd(),
+  ]) {
+    if (existsSync(join(candidate, 'src/content/posts')))
+      return candidate
+  }
+  return process.cwd()
+}
+
+export const PROJECT_ROOT = findRoot()
+
+function toDate(value: unknown, field: string): Date {
+  if (value instanceof Date)
+    return value
+  if (typeof value === 'string' || typeof value === 'number') {
+    const d = new Date(value)
+    if (!Number.isNaN(d.getTime()))
+      return d
+  }
+  throw new Error(`Invalid date for "${field}": ${String(value)}`)
+}
+
+export const postSchema: StandardSchemaV1<unknown, PostMetaData> = {
+  '~standard': {
+    version: 1,
+    vendor: 'devlog',
+    validate(raw) {
+      if (!raw || typeof raw !== 'object')
+        return { issues: [{ message: 'frontmatter must be an object' }] }
+      const obj = raw as Record<string, unknown>
+      if (typeof obj.title !== 'string' || !obj.title)
+        return { issues: [{ message: 'title is required' }] }
+      if (typeof obj.description !== 'string' || !obj.description)
+        return { issues: [{ message: 'description is required' }] }
+      try {
+        const date = toDate(obj.date, 'date')
+        const updated = obj.updated !== undefined ? toDate(obj.updated, 'updated') : undefined
+        const tags = Array.isArray(obj.tags) ? obj.tags.map(String) : []
+        const draft = obj.draft === true
+        return {
+          value: {
+            title: obj.title,
+            description: obj.description,
+            date,
+            ...(updated !== undefined ? { updated } : {}),
+            tags,
+            draft,
+          },
+        }
+      }
+      catch (err) {
+        return { issues: [{ message: err instanceof Error ? err.message : String(err) }] }
+      }
+    },
+  },
+}
 
 export const posts = defineCollection<PostMetaData>({
-  dir: join(PROJECT_ROOT, 'src/content/posts'),
+  dir: 'src/content/posts',
   localized: true,
   defaultLocale: 'en',
   schema: postSchema,
-  components: { BarChart, BenchTable, Embed, Note, Stats, Tab, Tabs },
-  highlight,
   headingLinks: true,
-  resolveImage(src, file) {
-    if (!file || !src.startsWith('.'))
-      return undefined
-    const abs = resolve(dirname(file), src)
-    if (!existsSync(abs))
-      return undefined
-    const asset = optimizeImageFile(abs, {
-      outPublicDir: join(PROJECT_ROOT, 'dist/public'),
-      cacheDir: join(PROJECT_ROOT, '.kay-cache/images'),
-      widths: [640, 1280],
-      formats: ['webp'],
-      quality: 82,
-    })
+  sort: (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  render: async () => {
+    const [
+      { highlight },
+      { BarChart },
+      { BenchTable },
+      { Embed },
+      { Note },
+      { Stats },
+      { Tab },
+      { Tabs },
+    ] = await Promise.all([
+      import('./highlight'),
+      import('./components/BarChart'),
+      import('./components/BenchTable'),
+      import('./components/Embed'),
+      import('./components/Note'),
+      import('./components/Stats'),
+      import('./components/Tab'),
+      import('./components/Tabs'),
+    ])
     return {
-      src: asset.src,
-      srcset: asset.webpSrcset,
-      sizes: '(min-width: 48rem) 42rem, 100vw',
-      width: asset.width,
-      height: asset.height,
-      loading: 'lazy',
+      highlight,
+      components: { BarChart, BenchTable, Embed, Note, Stats, Tab, Tabs },
     }
   },
-  sort: (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 })

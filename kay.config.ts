@@ -5,9 +5,8 @@ import { icons } from '@kayjs/icons'
 import { images } from '@kayjs/images'
 import { seo } from '@kayjs/seo'
 import { tailwind } from '@kayjs/tailwind'
-import tailwindPlugin from 'bun-plugin-tailwind'
 import { defineConfig } from 'kay/server'
-import { postsMeta } from './src/posts-meta'
+import { posts } from './src/content'
 import { DEFAULT_LOCALE, LOCALES, MESSAGES } from './src/i18n'
 import { pageWeight } from './src/page-weight'
 
@@ -16,7 +15,7 @@ const SITE = process.env.SITE_URL ?? 'https://log.kaynooo.fr'
 export default defineConfig({
   lang: 'en',
   plugins: [
-    tailwind({ css: 'src/app.css', bunPlugin: tailwindPlugin }),
+    tailwind({ css: 'src/app.css' }),
     icons(),
     images({
       widths: [640, 1280],
@@ -43,7 +42,7 @@ export default defineConfig({
           title: 'devlog',
           description: 'Notes on building kay, a Bun web framework.',
           site: SITE,
-          collection: postsMeta,
+          collection: posts,
           locale: 'en',
           linkPrefix: '/posts',
         },
@@ -52,7 +51,7 @@ export default defineConfig({
           title: 'devlog',
           description: 'Notes sur la construction de kay, un framework web Bun.',
           site: SITE,
-          collection: postsMeta,
+          collection: posts,
           locale: 'fr',
           linkPrefix: '/fr/posts',
         },
@@ -76,8 +75,8 @@ export default defineConfig({
       extraUrls: () => [
         '/fr',
         '/fr/about',
-        ...postsMeta.paths('/posts', 'en'),
-        ...postsMeta.paths('/fr/posts', 'fr'),
+        ...posts.paths('/posts', 'en'),
+        ...posts.paths('/fr/posts', 'fr'),
       ],
     }),
     // Must run last so <link rel="stylesheet">, fonts, and icons are already in the HTML

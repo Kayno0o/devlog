@@ -27,12 +27,13 @@ interface PostPageData {
   relFile: string
 }
 
-export function load(ctx: RequestContext): PostPageData | Response {
+export async function load(ctx: RequestContext): Promise<PostPageData | Response> {
   const locale = resolveLocale(ctx.locals.locale)
   const post = posts.get(ctx.params.slug ?? '', locale)
   if (!post)
     return new Response('Post not found', { status: 404 })
 
+  await post.render()
   const cardImage = post.data.tags.includes('kay') ? join(PROJECT_ROOT, 'src/kay-card.svg') : undefined
   const ogImage = shareCard({ title: post.data.title, image: cardImage })
   const relFile = relative(PROJECT_ROOT, post.file).replace(/\\/g, '/')
