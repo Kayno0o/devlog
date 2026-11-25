@@ -69,7 +69,7 @@ export default function PostPage({ data }: { data: PostPageData }) {
           <p class="text-lg text-subtext">{post.data.description}</p>
         </header>
         <Toc locale={locale} headings={post.headings} />
-        <div class="prose" innerHTML={{ __html: post.html }} />
+        <div class="prose" innerHTML={post.html} />
         <footer class="mt-12 border-t border-border pt-4 text-sm text-muted">
           <a class="inline-flex items-center gap-1" href={`https://github.com/Kayno0o/devlog/blob/main/${relFile}`}>
             <Icon icon={pencil} class="size-4" />
