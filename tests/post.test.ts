@@ -67,7 +67,15 @@ it('leaves no component of the posts as text', async () => {
   for (const path of new Bun.Glob('src/content/posts/*/*.md').scanSync()) {
     const [locale, file] = path.split('/').slice(-2) as [string, string]
     const page = await visit(devSite, `${locale === 'en' ? '' : `/${locale}`}/posts/${file.replace('.md', '')}`)
-    const html = (page.find('article')[0]?.html ?? '').replace(code, '')
+    const article = page.find('article')[0]
+
+    if (page.status !== 200 || article === undefined) {
+      left.push(`${path}: no article (status ${page.status})`)
+
+      continue
+    }
+
+    const html = article.html.replace(code, '')
     const at = html.search(componentLeft)
 
     if (at !== -1) {

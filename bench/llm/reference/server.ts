@@ -59,6 +59,8 @@ function layout(title: string, section: Section, main: string): string {
 </body></html>`
 }
 
+const CONTACT_FIELDS = ['name', 'email', 'message']
+
 function validate(values: Record<string, unknown>): Record<string, string> {
   const name = String(values.name ?? '').trim()
   const email = String(values.email ?? '').trim()
@@ -138,10 +140,16 @@ const server = Bun.serve({
     const { pathname } = new URL(request.url)
 
     if (pathname === '/contact' && request.method === 'POST') {
-      const values = Object.fromEntries(Array.from((await request.formData()).entries(), ([k, v]) => [k, v]))
+      const form = await request.formData()
+      // a multipart post can carry a file under a field name, which reads as empty here
+      const values = Object.fromEntries(CONTACT_FIELDS.map((name) => {
+        const value = form.get(name)
+
+        return [name, typeof value === 'string' ? value : '']
+      }))
       const errors = validate(values)
 
-      return Object.keys(errors).length > 0 ? html(contact(values, errors), 400) : html(contact({}, {}, (values.name ?? '').trim()))
+      return Object.keys(errors).length > 0 ? html(contact(values, errors), 400) : html(contact({}, {}, values.name?.trim()))
     }
 
     if (request.method !== 'GET') {

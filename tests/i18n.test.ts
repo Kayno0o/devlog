@@ -48,7 +48,7 @@ it('writes a feed per language', async () => {
   const emitted = new Map<string, string>()
   const contentPlugin = config.plugins?.find(plugin => plugin.name === '@prunellejs/content')
 
-  // A running server rewrites /fr/rss.xml to /rss.xml before routing, so the French feed is read as the build writes it for the static deploy.
+  // A running server rewrites /fr/rss.xml to /rss.xml before routing, so the French feed is read as the build writes it for the static deploy: kaynooo/prunelle#48
   await contentPlugin?.build?.({ site: 'https://log.kaynooo.fr', emitPublic: (path: string, body: string | Uint8Array) => emitted.set(path, String(body)) } as never)
   const feed = emitted.get('fr/rss.xml') ?? ''
 

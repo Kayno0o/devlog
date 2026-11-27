@@ -4,7 +4,7 @@ import { testApp } from 'prunelle/test'
 import config from '../prunelle.config'
 import { readPage } from './html'
 
-// The collection takes its drafts from `includeDrafts` in src/content.ts, which only the source sets, so a test that needs the drafts rewrites it as the build reads it: kaynooo/prunelle#47
+// Drafts show only when the collection sets `includeDrafts`, even in dev, so a test that needs them adds it to src/content.ts as the build reads it: kaynooo/prunelle#47
 const withDrafts: PrunellePlugin = {
   name: 'tests-with-drafts',
   transform(code, id) {

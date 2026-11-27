@@ -16,5 +16,10 @@ export async function render(name: string, props: Props, locale = 'en'): Promise
     throw new Error(`${name} rendered ${res.status}: ${html.slice(0, 300)}`)
 
   // prunelle escapes an apostrophe as an entity, which the assertions would otherwise spell
-  return (html.match(OUTPUT)?.[1] ?? html).replaceAll('&#x27;', '\'')
+  const output = html.match(OUTPUT)?.[1]
+
+  if (output === undefined)
+    throw new Error(`${name} rendered no #out wrapper: ${html.slice(0, 300)}`)
+
+  return output.replaceAll('&#x27;', '\'')
 }

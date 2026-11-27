@@ -186,7 +186,6 @@ export interface Page {
 
 export function readPage(status: number, html: string): Page {
   const root = parse(html)
-  const body = root
 
   function find(selector: string): HtmlElement[] {
     const chain = matcher(selector)
@@ -203,7 +202,7 @@ export function readPage(status: number, html: string): Page {
       }
     }
 
-    walk(body)
+    walk(root)
 
     return found
   }
