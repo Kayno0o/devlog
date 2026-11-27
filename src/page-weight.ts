@@ -99,10 +99,10 @@ export function pageWeight(): KayPlugin {
 
   return {
     name: 'page-weight',
-    build(ctx) {
-      rootDir = ctx.root
-      outDir = ctx.outDir
-      assetPrefix = ctx.assetPrefix
+    server(api) {
+      rootDir = api.root
+      outDir = api.outDir
+      assetPrefix = api.assetPrefix
       sizeCache.clear()
     },
     async transformHtml(html, ctx) {
