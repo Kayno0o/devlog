@@ -32,6 +32,7 @@ export default function Layout({ children, locals, url }: {
           <ul class="flex gap-5">
             <li><a href="mailto:contact@kaynooo.fr">contact@kaynooo.fr</a></li>
             <li><a href="https://github.com/Kayno0o/devlog">{t(locale, 'footer.source')}</a></li>
+            <li><a href="/legal">{t(locale, 'footer.legal')}</a></li>
           </ul>
         </div>
       </footer>

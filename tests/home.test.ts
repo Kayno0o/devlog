@@ -61,3 +61,17 @@ it('serves the favicon and links it from every page', async () => {
   expect(icon.status).toBe(200)
   expect(home.find('link[rel="icon"][href="/favicon.svg"]')).toHaveLength(1)
 })
+
+it('gives a legal notice naming its publisher and host, linked from every page\'s footer', async () => {
+  const about = await visit(site, '/about')
+  const legal = await visit(site, '/legal')
+  const french = await visit(site, '/fr/legal')
+
+  expect(about.find('footer a[href="/legal"]')).toHaveLength(1)
+  expect(legal.status).toBe(200)
+  expect(legal.text('h1')).toBe('Legal notice')
+  expect(legal.links()).toContain('mailto:contact@kaynooo.fr')
+  expect(legal.text()).toContain('I host this blog myself')
+  expect(french.text('h1')).toBe('Mentions légales')
+  expect(french.find('footer a[href="/fr/legal"]')).toHaveLength(1)
+})

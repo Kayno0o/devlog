@@ -9,6 +9,7 @@ export default {
   footer: {
     builtWith: 'Fait avec <prunelle>prunelle</prunelle>, servi en fichiers statiques.',
     source: 'Code source',
+    legal: 'Mentions légales',
   },
   home: {
     title: 'devlog, notes de développement',
@@ -89,5 +90,21 @@ export default {
   notFound: {
     title: 'Rien ici',
     back: 'Retour aux articles',
+  },
+  legal: {
+    title: 'Mentions légales',
+    description: 'Qui publie ce blog, comment me joindre, et où il est hébergé.',
+    publisher: {
+      title: 'Éditeur',
+      body: 'Ce blog est édité par Kévyn, particulier, qui en est aussi le directeur de la publication. Contact\u00A0: <mail>contact@kaynooo.fr</mail>.',
+    },
+    hosting: {
+      title: 'Hébergement',
+      body: 'J\'héberge ce blog moi-même, sur mon propre serveur.',
+    },
+    data: {
+      title: 'Données personnelles',
+      body: 'Ce site ne dépose aucun cookie et ne charge ni mesure d\'audience ni script tiers.',
+    },
   },
 } as const

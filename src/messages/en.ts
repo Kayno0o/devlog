@@ -9,6 +9,7 @@ export default {
   footer: {
     builtWith: 'Built with <prunelle>prunelle</prunelle>, served as static files.',
     source: 'Source',
+    legal: 'Legal notice',
   },
   home: {
     title: 'devlog, notes on building software',
@@ -89,5 +90,21 @@ export default {
   notFound: {
     title: 'Nothing here',
     back: 'Back to the posts',
+  },
+  legal: {
+    title: 'Legal notice',
+    description: 'Who publishes this blog, how to reach me, and where it is hosted.',
+    publisher: {
+      title: 'Publisher',
+      body: 'This blog is published by Kévyn, a private individual, who is also its director of publication. Contact: <mail>contact@kaynooo.fr</mail>.',
+    },
+    hosting: {
+      title: 'Hosting',
+      body: 'I host this blog myself, on my own server.',
+    },
+    data: {
+      title: 'Personal data',
+      body: 'This site sets no cookies and loads no analytics or third-party scripts.',
+    },
   },
 } as const
