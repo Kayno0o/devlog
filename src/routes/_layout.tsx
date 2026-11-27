@@ -9,6 +9,7 @@ export default function Layout({ children, locals, url }: {
   url: URL
 }) {
   const locale = resolveLocale(locals?.locale)
+
   return (
     <>
       <Head>
@@ -23,7 +24,7 @@ export default function Layout({ children, locals, url }: {
         <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2">
           <p>
             {richText(locale, 'footer.builtWith', {
-              kay: text => <a href="https://github.com/Kayno0o/kayjs">{text}</a>,
+              prunelle: text => <a href="https://github.com/Kayno0o/prunelle">{text}</a>,
             })}
             {' '}
             <span class="font-mono" data-page-weight=""></span>

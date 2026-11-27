@@ -7,7 +7,7 @@ export default {
     about: 'About',
   },
   footer: {
-    builtWith: 'Built with <kay>kay</kay>, served as static files.',
+    builtWith: 'Built with <prunelle>prunelle</prunelle>, served as static files.',
     source: 'Source',
   },
   home: {
