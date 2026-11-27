@@ -8,13 +8,13 @@
         "@fontsource/chakra-petch": "^5.3.0",
         "@fontsource/ibm-plex-sans": "^5.3.0",
         "@fontsource/jetbrains-mono": "^5.3.0",
-        "@kayjs/content": "2.0.0-beta.7",
-        "@kayjs/i18n": "2.0.0-beta.7",
-        "@kayjs/icons": "2.0.0-beta.7",
-        "@kayjs/images": "2.0.0-beta.7",
-        "@kayjs/kay": "2.0.0-beta.7",
-        "@kayjs/seo": "2.0.0-beta.7",
-        "@kayjs/tailwind": "2.0.0-beta.7",
+        "@kayjs/content": "2.0.0-beta.8",
+        "@kayjs/i18n": "2.0.0-beta.8",
+        "@kayjs/icons": "2.0.0-beta.8",
+        "@kayjs/images": "2.0.0-beta.8",
+        "@kayjs/kay": "2.0.0-beta.8",
+        "@kayjs/seo": "2.0.0-beta.8",
+        "@kayjs/tailwind": "2.0.0-beta.8",
         "shiki": "^4.5.0",
       },
       "devDependencies": {
@@ -44,19 +44,19 @@
 
     "@joplin/turndown-plugin-gfm": ["@joplin/turndown-plugin-gfm@1.0.71", "", {}, "sha512-lzquxBhjG9ad6ykVsUYjs+lQc4Xmh3ob0n+oOUL5cvdQ2xUO0tsAAvIJ8Wm/+Pf59/4NNpmRa/zlbKeYP4XBrw=="],
 
-    "@kayjs/content": ["@kayjs/content@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fcontent/-/2.0.0-beta.7/content-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-3RkXTgKlPbdBnAKHX55k/pIwLQeHWgljSgM0eILveTe4uyXaoXm6jlW3eLpHtnDp7apPJp3jUpf8fcpkU+/7Yw=="],
+    "@kayjs/content": ["@kayjs/content@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fcontent/-/2.0.0-beta.8/content-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-aK79Ntkj0qWvznHn8EAWbiEXOZCt6C5AIvmDXu7mSvBNR2+j4CQzgulFljszsv74TY6hyJ29nJazyvI3hgzY/w=="],
 
-    "@kayjs/i18n": ["@kayjs/i18n@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fi18n/-/2.0.0-beta.7/i18n-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-BzKSpMseEqkF4SiANkb4L3R2SPEyXqK8AjJ9tU1D7EbarAbtuWyut2399CsngjHUPlvFjKOCb6ZQq2+urvH1AQ=="],
+    "@kayjs/i18n": ["@kayjs/i18n@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fi18n/-/2.0.0-beta.8/i18n-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-QHVGBBKMpT5rLbHBiOxIiHyX7EGlvDVnpdKrtHUh6Z4+fFRomkby4puM03TNJNvySmWrBjMFanAKgbdtiq++5g=="],
 
-    "@kayjs/icons": ["@kayjs/icons@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ficons/-/2.0.0-beta.7/icons-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-0FmXG7wVglMcoZ8F5rleL/ieZ1nQyrfKKV8vzcePyNW9rHyiFLBZfwtR1nTbjExzZ0xKqvdjYm7AxmWjB7TWTA=="],
+    "@kayjs/icons": ["@kayjs/icons@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ficons/-/2.0.0-beta.8/icons-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-QqVNXLY107yJtW8kGvpipMY+zdlOD8FtDq/ssoozNXMonlxiMLLwOxU5mAmi4juBN0OSWFiKh9FVPPNcMdAIyg=="],
 
-    "@kayjs/images": ["@kayjs/images@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fimages/-/2.0.0-beta.7/images-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-Pv+V0akz0J5QpqQ6D1d0Zeu8v4HAHfDn1asGuyaPC9BL/FcTb7SzYmnWlSn3YvUCg/f9yoJscveAOdaKglplKg=="],
+    "@kayjs/images": ["@kayjs/images@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fimages/-/2.0.0-beta.8/images-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-yAg1RV5rvYtMMGau7dAzqgqTGwhaxO5mnZWgFdU5j+ZxlPHSC0pUp67DUwqCzYoSv6LiIwzcb+iqF+nMXi9/ug=="],
 
-    "@kayjs/kay": ["@kayjs/kay@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fkay/-/2.0.0-beta.7/kay-2.0.0-beta.7.tgz", { "dependencies": { "@kaynooo/cli-kit": "^0.52.0", "oxc-parser": "^0.155.0" }, "peerDependencies": { "playwright-core": "^1.64.0" }, "bin": { "kay": "src/cli/index.ts" } }, "sha512-sW7h9Rop8H4AIPv1leue/2a3/6wsuoPueKgMnMQCIyq8NzFXYUjOdgj7iNX5gjOUIvf/UzNb1bfWHl3a0Ysnjw=="],
+    "@kayjs/kay": ["@kayjs/kay@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fkay/-/2.0.0-beta.8/kay-2.0.0-beta.8.tgz", { "dependencies": { "@kaynooo/cli-kit": "^0.52.0", "oxc-parser": "^0.155.0" }, "peerDependencies": { "playwright-core": "^1.64.0" }, "bin": { "kay": "src/cli/index.ts" } }, "sha512-mK39ITlJFH99eui8wsxAJXf2R2+F2BaKcBtvakpx4f6x/zR1o0rf3AScw7ouORE2Wa14r1Vi4lqAsHdvVKJDnw=="],
 
-    "@kayjs/seo": ["@kayjs/seo@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fseo/-/2.0.0-beta.7/seo-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-A+960is4owS9XtpS9ACeOqKmPUKW9gfDEsnqTyL9f92nqzgBuPi8y4njh9PnSSz+dM4eN0VHn0ZJrSpbMwp2Mg=="],
+    "@kayjs/seo": ["@kayjs/seo@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fseo/-/2.0.0-beta.8/seo-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-kBhV8wwVrrY1t9gOEozCUms/o/+bmEXOvZ2lVPbNxKBP7n7/U+8/sWPo8cDGP/nG3+bPn1ISoN/w3rIdqbD5RA=="],
 
-    "@kayjs/tailwind": ["@kayjs/tailwind@2.0.0-beta.7", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ftailwind/-/2.0.0-beta.7/tailwind-2.0.0-beta.7.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.7" } }, "sha512-SYd1w+zaOYnjtXSAiImC5evFK7/2LW7/dOZvidnwcV+uc5pbKh9NalRLvOf28KEEBNMokryGDYOIUyU/XOmJXQ=="],
+    "@kayjs/tailwind": ["@kayjs/tailwind@2.0.0-beta.8", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ftailwind/-/2.0.0-beta.8/tailwind-2.0.0-beta.8.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.8" } }, "sha512-f/8UZQ5c9buK1Vax4jETbxFmDRN73hvC0HDyZifXnuRaqhFFV8zkTDTPJpBhuu6YLQNcY8ky0Zp5xAoFwlQ6sA=="],
 
     "@kaynooo/cli-kit": ["@kaynooo/cli-kit@0.52.0", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kaynooo%2Fcli-kit/-/0.52.0/cli-kit-0.52.0.tgz", { "dependencies": { "@kaynooo/utils": "3.1.0" }, "peerDependencies": { "@xterm/headless": ">=6.0.0" } }, "sha512-4/Uhsw6syMpjxNXSVI9hDlnRxrmdUcH+G8JqZqz+7IParJlDwI199Vujyzu+bW/ZjcjKRvRQ1KBCVmNFd8jiwg=="],
 
