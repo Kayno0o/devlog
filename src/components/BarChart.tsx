@@ -42,6 +42,7 @@ export function BarChart({
   const ranged = rows.some(row => row.range !== undefined)
   const rowName = (row: Row) => {
     const label = row.group === undefined ? row.label : `${row.label}, ${row.group}`
+
     return row.note === undefined ? label : `${label} (${row.note})`
   }
   const opensGroup = (i: number) => rows[i]?.group !== undefined && rows[i]?.group !== rows[i - 1]?.group
@@ -49,6 +50,7 @@ export function BarChart({
   const max = Math.max(...rows.map(high))
   const tint = (row: Row) => {
     const framework = frameworkOf(row.label)
+
     return framework === undefined ? '' : `--tint: var(--framework-${framework}); `
   }
   const share = (part: number, whole: number) => (whole === 0 ? 0 : (part / whole) * 100)
@@ -74,37 +76,37 @@ export function BarChart({
             <div class="flex min-w-0 items-center gap-2">
               {row.range !== undefined
                 ? (
-                    <>
-                      <div class="chart-range" style={`width: calc((100% - 6rem) * ${high(row) / max}); --row: ${i}`}>
-                        <div
-                          class={highlighted.has(row.label) ? 'chart-bar chart-bar-highlight' : 'chart-bar'}
-                          style={`${tint(row)}width: ${share(row.value, high(row))}%`}
-                        />
-                        <div class="chart-range-tick" style={`left: ${share(row.range[0], high(row))}%`} />
-                      </div>
-                      <span class="flex flex-col text-sm leading-tight whitespace-nowrap tabular-nums">
-                        <span>
-                          {formatNumber(row.value, locale, digits)} {unit}
-                          {row.note !== undefined && <span class="ml-1 text-muted">({row.note})</span>}
-                        </span>
-                        <span class="text-xs text-muted">
-                          {t(locale, 'chart.range', { low: formatNumber(row.range[0], locale, digits), high: formatNumber(row.range[1], locale, digits) })}
-                        </span>
-                      </span>
-                    </>
-                  )
-                : (
-                    <>
+                  <>
+                    <div class="chart-range" style={`width: calc((100% - 6rem) * ${high(row) / max}); --row: ${i}`}>
                       <div
                         class={highlighted.has(row.label) ? 'chart-bar chart-bar-highlight' : 'chart-bar'}
-                        style={`${tint(row)}width: calc((100% - 6rem) * ${row.value / max}); --row: ${i}`}
+                        style={`${tint(row)}width: ${share(row.value, high(row))}%`}
                       />
-                      <span class="text-sm whitespace-nowrap tabular-nums">
+                      <div class="chart-range-tick" style={`left: ${share(row.range[0], high(row))}%`} />
+                    </div>
+                    <span class="flex flex-col text-sm leading-tight whitespace-nowrap tabular-nums">
+                      <span>
                         {formatNumber(row.value, locale, digits)} {unit}
                         {row.note !== undefined && <span class="ml-1 text-muted">({row.note})</span>}
                       </span>
-                    </>
-                  )}
+                      <span class="text-xs text-muted">
+                        {t(locale, 'chart.range', { low: formatNumber(row.range[0], locale, digits), high: formatNumber(row.range[1], locale, digits) })}
+                      </span>
+                    </span>
+                  </>
+                )
+                : (
+                  <>
+                    <div
+                      class={highlighted.has(row.label) ? 'chart-bar chart-bar-highlight' : 'chart-bar'}
+                      style={`${tint(row)}width: calc((100% - 6rem) * ${row.value / max}); --row: ${i}`}
+                    />
+                    <span class="text-sm whitespace-nowrap tabular-nums">
+                      {formatNumber(row.value, locale, digits)} {unit}
+                      {row.note !== undefined && <span class="ml-1 text-muted">({row.note})</span>}
+                    </span>
+                  </>
+                )}
             </div>
           </>
         ))}

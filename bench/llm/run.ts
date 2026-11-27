@@ -35,7 +35,7 @@ const { values } = parseArgs({
   },
 })
 
-const selected = (values.frameworks ?? '').split(',').filter(Boolean) as Framework[]
+const selected = values.frameworks.split(',').filter(Boolean) as Framework[]
 
 for (const framework of selected) {
   if (!(framework in frameworks)) {
@@ -153,11 +153,11 @@ async function agent(framework: Framework, site: string, transcript: string): Pr
     '--no-session-persistence',
     '--dangerously-skip-permissions',
     '--model',
-    values.model ?? 'claude-opus-5-5',
+    values.model,
     '--effort',
-    values.effort ?? 'high',
+    values.effort,
     '--max-budget-usd',
-    values.budget ?? '30',
+    values.budget,
     '--tools',
     'Bash,Read,Write,Edit,Glob,Grep',
     '--output-format',
@@ -186,7 +186,7 @@ async function agent(framework: Framework, site: string, transcript: string): Pr
 async function one(framework: Framework, index: number, port: number): Promise<void> {
   const id = `${framework}-${index}`
   const resultFile = join(resultsDir, `${id}.json`)
-  const regrade = values['grade-only'] ?? false
+  const regrade = values['grade-only']
 
   if (!regrade && existsSync(resultFile)) {
     console.log(`${id}: already done, skipped`)

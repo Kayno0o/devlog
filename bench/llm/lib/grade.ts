@@ -53,7 +53,7 @@ export async function grade(site: string, firstPort: number): Promise<Grade> {
       pass: Number(passCount.exec(suite.output)?.[1] ?? 0),
       fail: Number(failCount.exec(suite.output)?.[1] ?? 0),
       // bun test prints each failure twice, as it happens and again in the summary
-      failures: [...new Set([...suite.output.matchAll(failedTest)].map(match => match[1] ?? ''))],
+      failures: [...new Set(Array.from(suite.output.matchAll(failedTest), match => match[1] ?? ''))],
     }
     // the failures' messages, next to the workspace, for reading why a run failed
     await Bun.write(join(site, '..', 'acceptance.log'), suite.output)

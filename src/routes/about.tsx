@@ -27,6 +27,7 @@ export const prerender = true
 
 export default function AboutPage({ locals }: { locals?: { locale?: string } }) {
   const locale = resolveLocale(locals?.locale)
+
   return (
     <article class="mx-auto max-w-2xl">
       <Head>

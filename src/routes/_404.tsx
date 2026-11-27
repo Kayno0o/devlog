@@ -3,6 +3,7 @@ import { resolveLocale, t } from '../i18n'
 
 export default function NotFoundPage({ locals }: { locals?: { locale?: string } }) {
   const locale = resolveLocale(locals?.locale)
+
   return (
     <div class="mx-auto max-w-2xl">
       <Head>

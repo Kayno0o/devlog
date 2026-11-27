@@ -7,14 +7,18 @@ export const LOCALES = ['en', 'fr'] as const
 export type Locale = (typeof LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'en'
 
+const RICH_TAG_RE = /<(\w+)>([\s\S]*?)<\/\1>/g
+
 function flatten(obj: Record<string, unknown>, prefix = '', out: Record<string, string> = {}): Record<string, string> {
   for (const [key, value] of Object.entries(obj)) {
     const path = prefix ? `${prefix}.${key}` : key
+
     if (typeof value === 'string')
       out[path] = value
-    else if (value && typeof value === 'object')
+    else if (value !== null && typeof value === 'object')
       flatten(value as Record<string, unknown>, path, out)
   }
+
   return out
 }
 
@@ -30,19 +34,20 @@ export function resolveLocale(value: unknown): Locale {
 export function t(locale: string, key: string, params?: Record<string, string | number>): string {
   const loc = resolveLocale(locale)
   let text = MESSAGES[loc][key] ?? MESSAGES[DEFAULT_LOCALE][key] ?? key
+
   if (params !== undefined) {
     for (const [k, v] of Object.entries(params))
       text = text.replaceAll(`{${k}}`, String(v))
   }
+
   return text
 }
 
 export function localeName(code: string): string {
   if (code === 'fr')
     return 'Français'
-  if (code === 'en')
-    return 'English'
-  return code
+
+  return code === 'en' ? 'English' : code
 }
 
 export function localize(path: string, locale: string): string {
@@ -61,7 +66,7 @@ export function formatNumberOpts(value: number, locale: string, opts?: Intl.Numb
   return formatLocaleNumber(value, locale, opts)
 }
 
-/** Splits an i18n string containing `<tag>text</tag>` placeholders into Kay JSX children. */
+/** Splits an i18n string containing `<tag>text</tag>` placeholders into prunelle JSX children. */
 export function richText(
   locale: string,
   key: string,
@@ -69,17 +74,22 @@ export function richText(
 ): PrunelleChild[] {
   const text = t(locale, key)
   const out: PrunelleChild[] = []
-  const re = /<(\w+)>([\s\S]*?)<\/\1>/g
   let last = 0
-  let m: RegExpExecArray | null
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last)
-      out.push(text.slice(last, m.index))
-    const render = tags[m[1]!]
-    out.push(render ? render(m[2]!) : m[2]!)
-    last = m.index + m[0].length
+
+  for (const match of text.matchAll(RICH_TAG_RE)) {
+    const [whole, tag = '', inner = ''] = match
+
+    if (match.index > last)
+      out.push(text.slice(last, match.index))
+
+    const render = tags[tag]
+
+    out.push(render === undefined ? inner : render(inner))
+    last = match.index + whole.length
   }
+
   if (last < text.length)
     out.push(text.slice(last))
+
   return out
 }

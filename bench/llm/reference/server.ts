@@ -138,7 +138,7 @@ const server = Bun.serve({
     const { pathname } = new URL(request.url)
 
     if (pathname === '/contact' && request.method === 'POST') {
-      const values = Object.fromEntries([...(await request.formData()).entries()].map(([k, v]) => [k, String(v)]))
+      const values = Object.fromEntries(Array.from((await request.formData()).entries(), ([k, v]) => [k, v]))
       const errors = validate(values)
 
       return Object.keys(errors).length > 0 ? html(contact(values, errors), 400) : html(contact({}, {}, (values.name ?? '').trim()))

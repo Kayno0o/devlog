@@ -30,6 +30,7 @@ interface PostPageData {
 export async function load(ctx: RequestContext): Promise<PostPageData | Response> {
   const locale = resolveLocale(ctx.locals.locale)
   const post = posts.get(ctx.params.slug ?? '', locale)
+
   if (!post)
     return new Response('Post not found', { status: 404 })
 
@@ -43,6 +44,7 @@ export async function load(ctx: RequestContext): Promise<PostPageData | Response
 
 export default function PostPage({ data }: { data: PostPageData }) {
   const { locale, post, ogImage, relFile } = data
+
   return (
     <>
       <Head>

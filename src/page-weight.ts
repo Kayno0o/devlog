@@ -5,7 +5,7 @@ import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
 
 const BROTLI_OPTS = { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } }
 
-const SLOT_RE = /<span\b[^>]*\bdata-page-weight(?:="")?[^>]*><\/span>/
+const SLOT_RE = /<span\s[^>]*\bdata-page-weight[^>]*><\/span>/
 const TAG_RE = /<(img|script|link)\b[^>]*>/g
 const SRC_RE = /\bsrc="([^"]+)"/
 const HREF_RE = /\bhref="([^"]+)"/
@@ -31,6 +31,7 @@ function linkedUrls(html: string): { urls: Set<string>, javascript: boolean } {
     if (name === 'link') {
       const url = HREF_RE.exec(element)?.[1]
       const relation = REL_RE.exec(element)?.[1] ?? ''
+
       if (url !== undefined && relation === 'icon') {
         icons.push(url)
         svgIcon ??= TYPE_RE.exec(element)?.[1] === 'image/svg+xml' ? url : undefined
@@ -38,15 +39,18 @@ function linkedUrls(html: string): { urls: Set<string>, javascript: boolean } {
       else if (url !== undefined && FETCHED_RELS.has(relation)) {
         urls.add(url)
       }
+
       continue
     }
 
     if (name === 'script') {
       const scriptType = TYPE_RE.exec(element)?.[1]
+
       javascript ||= scriptType === undefined || JS_TYPES.has(scriptType)
     }
 
     const url = SRC_RE.exec(element)?.[1]
+
     if (url !== undefined)
       urls.add(url)
   }
@@ -60,6 +64,7 @@ function linkedUrls(html: string): { urls: Set<string>, javascript: boolean } {
 function formatLine(bytes: number, javascript: boolean, locale: string): string {
   const text = LINES.get(locale) ?? ENGLISH
   const size = `${(bytes / 1024).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${text.unit}`
+
   return `<span class="font-mono" data-page-weight>${text.label}${size}${javascript ? '' : text.noJavascript}.</span>`
 }
 
@@ -71,29 +76,40 @@ export function pageWeight(): PrunellePlugin {
 
   async function servedSize(path: string): Promise<number> {
     const cached = sizeCache.get(path)
+
     if (cached !== undefined)
       return cached
+
     const bytes = await Bun.file(path).bytes()
     const size = COMPRESSED_RE.test(path) ? brotliCompressSync(bytes, BROTLI_OPTS).length : bytes.length
+
     sizeCache.set(path, size)
+
     return size
   }
 
   function resolveUrl(url: string): string | undefined {
     if (!outDir || !url.startsWith('/'))
       return undefined
+
     if (url.startsWith(`${assetPrefix}/`)) {
       const candidate = join(outDir, 'client', url.slice(assetPrefix.length + 1))
+
       return existsSync(candidate) ? candidate : undefined
     }
+
     const pub = join(outDir, 'public', url.slice(1))
+
     if (existsSync(pub))
       return pub
+
     if (rootDir) {
       const srcPub = join(rootDir, 'public', url.slice(1))
+
       if (existsSync(srcPub))
         return srcPub
     }
+
     return undefined
   }
 
@@ -109,13 +125,14 @@ export function pageWeight(): PrunellePlugin {
       if (!SLOT_RE.test(html))
         return html
 
-      const locale = String(ctx.locals.locale ?? 'en')
+      const locale = ctx.locals.locale ?? 'en'
       const { urls, javascript } = linkedUrls(html)
-      const paths = [...urls].map(resolveUrl).filter((p): p is string => p !== undefined)
+      const paths = Array.from(urls, resolveUrl).filter((p): p is string => p !== undefined)
       const sizes = await Promise.all(paths.map(servedSize))
       const linked = sizes.reduce((sum, size) => sum + size, 0)
 
       const estimate = html.replace(SLOT_RE, () => formatLine(brotliCompressSync(html, BROTLI_OPTS).length + linked, javascript, locale))
+
       return html.replace(SLOT_RE, () => formatLine(brotliCompressSync(estimate, BROTLI_OPTS).length + linked, javascript, locale))
     },
   }

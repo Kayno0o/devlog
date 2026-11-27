@@ -9,17 +9,21 @@ const surface = '#e4e9f1'
 function luminance(hex: string): number {
   const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((at) => {
     const channel = Number.parseInt(hex.slice(at, at + 2), 16) / 255
+
     return channel <= 0.039_28 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
   })
+
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
 function readable(hex: string): string {
   const channels = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16))
   let darker = hex
+
   for (let scale = 1; (luminance(surface) + 0.05) / (luminance(darker) + 0.05) < 4.5; scale -= 0.01) {
     darker = `#${channels.map(channel => Math.round(channel * scale).toString(16).padStart(2, '0')).join('')}${hex.slice(7)}`
   }
+
   return darker
 }
 
@@ -93,6 +97,7 @@ export function highlight(code: string, language: string | undefined): string {
         node.properties['data-language'] = lang
     },
   }
+
   return highlighter.codeToHtml(code, {
     lang,
     themes: { light: light.name!, dark: dark.name! },

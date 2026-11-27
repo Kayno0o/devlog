@@ -7,6 +7,7 @@ export function Tab({ group, label, checked, children }: {
   children?: PrunelleChild
 }) {
   const id = `${group}-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+
   return (
     <>
       <input class="tab-input sr-only" type="radio" name={group} id={id} checked={checked} />

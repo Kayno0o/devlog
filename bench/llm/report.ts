@@ -144,6 +144,7 @@ function header(first: string, columns: string[]): string[] {
 }
 
 const groups = [...new Set(Object.values(measures).map(measure => measure.group))]
+const collator = new Intl.Collator()
 const runColumns = ['outputTokens', 'inputTokens', 'cacheWriteTokens', 'cacheReadTokens', 'costUsd', 'minutes', 'turns', 'toolCalls', 'checkErrors', 'linesWritten']
 
 // A command's first line, enough to tell what it did; the result files keep it whole
@@ -166,7 +167,7 @@ function isolation(): string[] {
   const otherRuntimes = results.filter(result => result.metrics.otherRuntimes.length > 0)
   const cut = results.filter(result => result.metrics.skippedLines > 0)
   const unsandboxed = results.filter(result => result.sandbox === undefined)
-  const masked = [...new Set(results.flatMap(result => result.sandbox ?? []))].map(path => path.replace(homedir(), '~'))
+  const masked = Array.from(new Set(results.flatMap(result => result.sandbox ?? [])), path => path.replace(homedir(), '~'))
 
   return [
     unsandboxed.length === 0
@@ -218,7 +219,7 @@ const lines = [
   '## Every run',
   '',
   ...header('Run', ['Passed', ...runColumns.map(key => measures[key]?.title ?? key)]),
-  ...results.toSorted((a, b) => a.framework.localeCompare(b.framework) || a.run - b.run).map(result =>
+  ...results.toSorted((a, b) => collator.compare(a.framework, b.framework) || a.run - b.run).map(result =>
     `| ${result.framework} ${result.run} | ${result.grade.passed ? 'yes' : 'no'} | ${runColumns.map(key => number(measures[key]?.read(result) ?? 0, measures[key]?.digits ?? 0)).join(' | ')} |`),
   '',
   '## Versions and docs',

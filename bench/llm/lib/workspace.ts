@@ -22,16 +22,16 @@ export interface Command {
 /** Runs a command in its own process group, killed with everything it started once `timeoutMs` runs out. */
 export async function run(command: string[], cwd: string, env: Record<string, string | undefined> = process.env, timeoutMs = 15 * 60_000): Promise<Command> {
   const child = Bun.spawn(['setsid', ...command], { cwd, env, stdout: 'pipe', stderr: 'pipe', stdin: 'ignore' })
-  let timedOut = false
+  const state = { timedOut: false }
   const timer = setTimeout(() => {
-    timedOut = true
+    state.timedOut = true
     void killGroup(child)
   }, timeoutMs)
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
 
   clearTimeout(timer)
 
-  return { code, output: `${stdout}${stderr}${timedOut ? `\nkilled after ${timeoutMs} ms` : ''}`, timedOut }
+  return { code, output: `${stdout}${stderr}${state.timedOut ? `\nkilled after ${timeoutMs} ms` : ''}`, timedOut: state.timedOut }
 }
 
 async function must(command: string[], cwd: string): Promise<void> {
@@ -86,10 +86,10 @@ export interface Diff {
   added: number
   removed: number
   /** Of `added`, the lines of test files: an agent's own tests, which some agents keep and others delete. */
-  testLines: number
+  testLines?: number | undefined
   dependenciesAdded: string[]
   /** Of `added`, the lines of stylesheets and `<style>` blocks: styling is free in the spec, and some agents write none. */
-  styleLines: number
+  styleLines?: number | undefined
   /** Grading inputs the agent changed: its package.json scripts or tsconfig.json, which could weaken `check`. */
   gradingConfigChanged: string[]
 }

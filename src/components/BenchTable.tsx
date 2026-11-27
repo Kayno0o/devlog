@@ -73,6 +73,7 @@ export function BenchTable({
                 </th>
                 {row.values.map((value, i) => {
                   const isBest = value === best(row)
+
                   return (
                     <td key={i} class={`px-2 py-1.5 text-right ${isBest ? 'bg-accent/20' : ''}`}>
                       <span class={`block ${isBest ? 'font-semibold' : ''}`}>{format(row, value)}</span>

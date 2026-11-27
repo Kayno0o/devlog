@@ -7,6 +7,8 @@
     "build": "prunelle build --static",
     "start": "prunelle start",
     "check": "prunelle check",
+    "lint": "keslint --cache",
+    "lint:fix": "keslint --cache --fix",
     "test": "bun test"
   },
   "dependencies": {
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@iconify-json/simple-icons": "^1.2.99",
     "@iconify-json/tabler": "^1.2.41",
+    "@kaynooo/eslint": "9.0.0",
     "@types/bun": "^1.4.4",
     "axe-core": "^4.14.0",
     "bun-plugin-tailwind": "^0.1.2",

@@ -19,7 +19,7 @@ interface Source {
 async function mirror(index: string, out: string, suffix = ''): Promise<number> {
   const origin = new URL(index).origin
   let text = await (await fetch(index)).text()
-  const links = [...new Set([...text.matchAll(/\]\((\S+?)\)/g)].map(match => match[1] ?? ''))]
+  const links = [...new Set(Array.from(text.matchAll(/\]\((\S+?)\)/g), match => match[1] ?? ''))]
   const local = links.map(link => ({ link, url: new URL(link, index) })).filter(({ url }) => url.origin === origin).map(({ link, url }) => ({ link, url, page: `${url.pathname}${extname(url.pathname) === '' ? suffix : ''}` }))
   let files = 1
   const queue = [...local]
@@ -82,7 +82,7 @@ function bytesIn(dir: string): number {
 
 const known = ['kay', 'sveltekit', 'solidstart', 'astro', 'nuxt', 'next']
 const { values } = parseArgs({ options: { frameworks: { type: 'string', default: known.join(',') } } })
-const selected = (values.frameworks ?? '').split(',').filter(Boolean)
+const selected = values.frameworks.split(',').filter(Boolean)
 
 for (const framework of selected) {
   if (!known.includes(framework)) {

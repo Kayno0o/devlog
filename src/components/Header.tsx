@@ -1,9 +1,10 @@
 import { Icon } from '@prunellejs/icons'
 import rss from '~icons/tabler/rss'
-import { LOCALES, localeName, localize, t } from '../i18n'
+import { localeName, LOCALES, localize, t } from '../i18n'
 
 export function Header({ locale, pathname }: { locale: string, pathname: string }) {
   const others = LOCALES.filter(code => code !== locale)
+
   return (
     <header class="sticky top-0 z-10 border-b border-border bg-base px-4 sm:px-8">
       <nav
