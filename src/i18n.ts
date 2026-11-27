@@ -1,5 +1,5 @@
-import type { KayChild } from '@kayjs/kay'
-import { formatDate as formatLocaleDate, formatNumber as formatLocaleNumber, localizePath } from '@kayjs/i18n'
+import type { PrunelleChild } from 'prunelle'
+import { formatDate as formatLocaleDate, formatNumber as formatLocaleNumber, localizePath } from '@prunellejs/i18n'
 import en from './messages/en'
 import fr from './messages/fr'
 
@@ -65,10 +65,10 @@ export function formatNumberOpts(value: number, locale: string, opts?: Intl.Numb
 export function richText(
   locale: string,
   key: string,
-  tags: Record<string, (text: string) => KayChild>,
-): KayChild[] {
+  tags: Record<string, (text: string) => PrunelleChild>,
+): PrunelleChild[] {
   const text = t(locale, key)
-  const out: KayChild[] = []
+  const out: PrunelleChild[] = []
   const re = /<(\w+)>([\s\S]*?)<\/\1>/g
   let last = 0
   let m: RegExpExecArray | null

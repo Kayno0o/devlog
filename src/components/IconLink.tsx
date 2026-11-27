@@ -1,12 +1,12 @@
-import type { IconData } from '@kayjs/icons'
-import type { KayChild } from '@kayjs/kay'
-import { Icon } from '@kayjs/icons'
+import type { IconData } from '@prunellejs/icons'
+import type { PrunelleChild } from 'prunelle'
+import { Icon } from '@prunellejs/icons'
 
 export function IconLink({ href, icon, image, children }: {
   href: string
   icon?: IconData | undefined
   image?: string | undefined
-  children?: KayChild
+  children?: PrunelleChild
 }) {
   return (
     <a class="whitespace-nowrap" href={href}>

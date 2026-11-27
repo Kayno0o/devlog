@@ -1,4 +1,4 @@
-import { Head } from '@kayjs/kay'
+import { Head } from 'prunelle'
 import arch from '~icons/simple-icons/archlinux'
 import arduino from '~icons/simple-icons/arduino'
 import brave from '~icons/simple-icons/brave'

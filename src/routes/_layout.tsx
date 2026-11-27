@@ -1,10 +1,10 @@
-import type { KayChild } from '@kayjs/kay'
-import { Head } from '@kayjs/kay'
+import type { PrunelleChild } from 'prunelle'
+import { Head } from 'prunelle'
 import { Header } from '../components/Header'
 import { localize, resolveLocale, richText, t } from '../i18n'
 
 export default function Layout({ children, locals, url }: {
-  children: KayChild
+  children: PrunelleChild
   locals?: { locale?: string }
   url: URL
 }) {

@@ -1,4 +1,4 @@
-import type { KayPlugin } from '@kayjs/kay/config'
+import type { PrunellePlugin } from 'prunelle/config'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
@@ -63,10 +63,10 @@ function formatLine(bytes: number, javascript: boolean, locale: string): string 
   return `<span class="font-mono" data-page-weight>${text.label}${size}${javascript ? '' : text.noJavascript}.</span>`
 }
 
-export function pageWeight(): KayPlugin {
+export function pageWeight(): PrunellePlugin {
   let rootDir = ''
   let outDir = ''
-  let assetPrefix = '/_kay'
+  let assetPrefix = '/_pru'
   const sizeCache = new Map<string, number>()
 
   async function servedSize(path: string): Promise<number> {

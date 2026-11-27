@@ -1,4 +1,4 @@
-import { Icon } from '@kayjs/icons'
+import { Icon } from '@prunellejs/icons'
 import astro from '~icons/simple-icons/astro'
 import next from '~icons/simple-icons/nextdotjs'
 import nuxt from '~icons/simple-icons/nuxt'

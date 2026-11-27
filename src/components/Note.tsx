@@ -1,8 +1,8 @@
-import type { KayChild } from '@kayjs/kay'
-import { Icon } from '@kayjs/icons'
+import type { PrunelleChild } from 'prunelle'
+import { Icon } from '@prunellejs/icons'
 import chevronRight from '~icons/tabler/chevron-right'
 
-export function Note({ title, children }: { title: string, children?: KayChild }) {
+export function Note({ title, children }: { title: string, children?: PrunelleChild }) {
   return (
     <details class="note group rounded border border-border-strong px-4 py-3">
       <summary class="flex cursor-pointer items-center gap-1.5 font-semibold [&::-webkit-details-marker]:hidden">

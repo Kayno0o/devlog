@@ -1,4 +1,4 @@
-import { Head } from '@kayjs/kay'
+import { Head } from 'prunelle'
 import { resolveLocale, t } from '../i18n'
 
 export default function NotFoundPage({ locals }: { locals?: { locale?: string } }) {

@@ -1,4 +1,4 @@
-import type { RenderedPage } from '@kayjs/kay/server'
+import type { RenderedPage } from 'prunelle/server'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

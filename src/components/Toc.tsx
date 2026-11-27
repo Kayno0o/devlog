@@ -1,4 +1,4 @@
-import type { ContentHeading } from '@kayjs/content'
+import type { ContentHeading } from '@prunellejs/content'
 import { t } from '../i18n'
 
 export function Toc({ locale, headings }: { locale: string, headings: readonly ContentHeading[] }) {

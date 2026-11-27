@@ -1,4 +1,4 @@
-import { Icon } from '@kayjs/icons'
+import { Icon } from '@prunellejs/icons'
 import rss from '~icons/tabler/rss'
 import { LOCALES, localeName, localize, t } from '../i18n'
 

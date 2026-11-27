@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test'
-import { testSite } from '@kayjs/kay/test'
+import { testSite } from 'prunelle/test'
 
 const site = await testSite()
 

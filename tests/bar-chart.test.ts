@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test'
-import { renderToString } from '@kayjs/kay/server'
+import { renderToString } from 'prunelle/server'
 import { benches } from '../src/benches'
 import BarChart from '../src/components/bar-chart.kay'
 

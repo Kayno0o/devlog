@@ -1,6 +1,6 @@
 node_modules
 .kay
-.kay-cache
+.prunelle-cache
 .eslintcache
 dist
 .env

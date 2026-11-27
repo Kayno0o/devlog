@@ -1,6 +1,6 @@
 # devlog
 
-A minimalist devlog built with [kay](https://github.com/Kayno0o/kayjs) as a static site: no server, no JavaScript shipped, light and dark themes from the reader's system setting, in English and in French under `/fr`.
+A minimalist devlog built with [prunelle](https://github.com/Kayno0o/prunelle) as a static site: no server, no JavaScript shipped, light and dark themes from the reader's system setting, in English and in French under `/fr`.
 
 ## Writing a post
 
@@ -34,19 +34,18 @@ Markdown inside, after a blank line.
 
 Markdown tables render as they are, for numbers that read better side by side than as bars.
 
-The pages' own texts live in `src/messages/en.ts` and `src/messages/fr.ts`; `kay check` holds the French file to the English one's keys.
+The pages' own texts live in `src/messages/en.ts` and `src/messages/fr.ts`; `prunelle check` holds the French file to the English one's keys.
 
 ## Commands
 
 ```sh
 bun install
 bun run dev     # http://localhost:3000, drafts included
-bun run check   # kay check
+bun run check   # prunelle check
 bun run test
-bun run lint
 bun run build   # static site into dist/, which the host nginx serves
 ```
 
 ## Running it
 
-`bun run build` writes the site to `dist/`, with precompressed `.gz` copies, which the host nginx serves directly from its read-only mount of the workspace, so a build is live at once. The site takes `try_files $uri $uri.html $uri/index.html =404`, `gzip_static on`, `error_page 404 /404.html`, and an immutable cache on `/_kay/`. `SITE_URL` (default `https://log.kaynooo.fr`) sets the origin the feed, sitemap and canonical links use.
+`bun run build` writes the site to `dist/`, with precompressed `.gz` copies, which the host nginx serves directly from its read-only mount of the workspace, so a build is live at once. The site takes `try_files $uri $uri.html $uri/index.html =404`, `gzip_static on`, `error_page 404 /404.html`, and an immutable cache on `/_pru/`. `SITE_URL` (default `https://log.kaynooo.fr`) sets the origin the feed, sitemap and canonical links use.

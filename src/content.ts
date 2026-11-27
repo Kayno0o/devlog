@@ -1,7 +1,7 @@
-import type { StandardSchemaV1 } from '@kayjs/kay/server'
+import type { StandardSchemaV1 } from 'prunelle/server'
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { defineCollection } from '@kayjs/content'
+import { defineCollection } from '@prunellejs/content'
 
 export interface PostMetaData {
   title: string
