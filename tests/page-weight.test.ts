@@ -1,8 +1,9 @@
-import type { RenderedPage } from 'prunelle/server'
+import type { ServerPluginAPI } from 'prunelle/config'
+import type { RequestContext } from 'prunelle/server'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { brotliCompressSync } from 'node:zlib'
+import { brotliCompressSync, constants } from 'node:zlib'
 import { afterAll, describe, expect, it } from 'bun:test'
 import { pageWeight } from '../src/page-weight'
 
@@ -10,21 +11,24 @@ const dir = mkdtempSync(join(tmpdir(), 'page-weight-'))
 const files: Record<string, string> = { '/app.css': 'a { color: red }', '/logo.svg': '<svg></svg>', '/favicon.ico': 'icon'.repeat(500), '/favicon.svg': '<svg viewBox="0 0 32 32"/>', '/charts.js': 'export {}', '/apple-touch-icon.png': 'touch' }
 
 for (const [url, text] of Object.entries(files)) {
-  await Bun.write(join(dir, url), text)
+  await Bun.write(join(dir, 'public', url), text)
 }
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 
-const brotli = (text: string): number => brotliCompressSync(text).length
+// the plugin compresses at quality 6, which sizes a page a few bytes off the default
+const brotli = (text: string): number => brotliCompressSync(text, { params: { [constants.BROTLI_PARAM_QUALITY]: 6 } }).length
 const weight = /This page: ([\d.]+) KB/
-// the hook measures sizes itself, so these only satisfy the page's type
-const sizes = { fileSize: async () => undefined, htmlSize: async (html: string) => brotli(html) }
+const plugin = pageWeight()
+
+await plugin.server?.({ root: dir, outDir: join(dir, 'out'), assetPrefix: '/_pru' } as ServerPluginAPI)
+
+const transformHtml = async (html: string, locale = 'en'): Promise<string> => plugin.transformHtml!(html, { locals: { locale } } as unknown as RequestContext)
 
 async function transform(body: string): Promise<string> {
   const html = `<html><head><link rel="stylesheet" href="/app.css"><link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>${body}<footer><span data-page-weight></span></footer></body></html>`
-  const page: RenderedPage = { path: '/', locale: 'en', html, file: async url => url in files ? join(dir, url) : undefined, ...sizes }
 
-  return pageWeight.transformPage!(page)
+  return transformHtml(html)
 }
 
 describe('pageWeight', () => {
@@ -50,8 +54,8 @@ describe('pageWeight', () => {
   })
 
   it('leaves a page without the footer slot as it is', async () => {
-    const page: RenderedPage = { path: '/404', locale: 'en', html: '<p>Nothing here</p>', file: async () => undefined, ...sizes }
+    const html = '<p>Nothing here</p>'
 
-    expect(await pageWeight.transformPage!(page)).toBe(page.html)
+    expect(await transformHtml(html)).toBe(html)
   })
 })

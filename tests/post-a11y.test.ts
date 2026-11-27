@@ -1,12 +1,11 @@
 import { afterAll, expect, it } from 'bun:test'
-import { testSite } from 'prunelle/test'
+import { a11y, openSite } from './browser'
 
-// every post is a draft until published, which only dev shows
-const site = await testSite({ browser: true, dev: true })
+const browser = await openSite()
 
-afterAll(async () => site.close())
+afterAll(async () => browser.close())
 
-const posts = [...new Bun.Glob('*/*.md').scanSync('src/content/posts')].map((path) => {
+const posts = Array.from(new Bun.Glob('*/*.md').scanSync('src/content/posts'), (path) => {
   const [locale, file] = path.split('/') as [string, string]
   const slug = file.replace('.md', '')
 
@@ -14,8 +13,12 @@ const posts = [...new Bun.Glob('*/*.md').scanSync('src/content/posts')].map((pat
 })
 
 it.each(posts)('%s breaks no axe rule', async (path) => {
-  await using page = await site.open(path)
-  const broken = (await page.a11y()).flatMap(rule => rule.nodes.map(node => `${rule.id}: ${node.target}`))
+  const page = await browser.open(path)
+  const articles = await page.evaluate(() => document.querySelectorAll('article').length)
+  const broken = (await a11y(page)).flatMap(rule => rule.nodes.map(node => `${rule.id}: ${node.target}`))
 
+  await page.close()
+
+  expect(articles).toBe(1)
   expect(broken).toEqual([])
 }, 30_000)

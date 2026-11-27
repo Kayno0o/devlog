@@ -1,10 +1,8 @@
 import { expect, it } from 'bun:test'
-import { testSite } from 'prunelle/test'
-
-const site = await testSite()
+import { site, visit } from './site'
 
 it('lists the posts, newest first', async () => {
-  const home = await site.visit('/')
+  const home = await visit(site, '/')
   const dates = home.find('.timeline time').map(time => time.attributes.datetime ?? '')
 
   expect(home.status).toBe(200)
@@ -14,7 +12,7 @@ it('lists the posts, newest first', async () => {
 })
 
 it('names its author, and gives contact links in the footer', async () => {
-  const home = await site.visit('/')
+  const home = await visit(site, '/')
 
   const code = home.find('a[href="https://github.com/Kayno0o"]')[0]
 
@@ -26,14 +24,14 @@ it('names its author, and gives contact links in the footer', async () => {
 })
 
 it('links kay\'s docs site from the header, on kay\'s mark', async () => {
-  const home = await site.visit('/')
+  const home = await visit(site, '/')
 
   expect(home.find('header a[href="https://kayjs.kaynooo.fr"] img')[0]?.attributes.src).toContain('kay-logo')
 })
 
 it('links the about page from the intro and from the header on every page', async () => {
-  const home = await site.visit('/')
-  const about = await site.visit('/about')
+  const home = await visit(site, '/')
+  const about = await visit(site, '/about')
 
   expect(home.links().filter(link => link === '/about')).toHaveLength(2)
   expect(about.status).toBe(200)
@@ -42,7 +40,7 @@ it('links the about page from the intro and from the header on every page', asyn
 })
 
 it('opens every link of the about page on its icon', async () => {
-  const about = await site.visit('/about')
+  const about = await visit(site, '/about')
   const links = about.find('article a')
 
   expect(links.length).toBeGreaterThan(10)
@@ -50,16 +48,16 @@ it('opens every link of the about page on its icon', async () => {
 })
 
 it('serves the feed', async () => {
-  const feed = await site.visit('/rss.xml')
+  const feed = await visit(site, '/rss.xml')
 
   expect(feed.status).toBe(200)
   expect(feed.html).toContain('<title>devlog</title>')
 })
 
 it('serves the favicon and links it from every page', async () => {
-  const icon = await site.visit('/favicon.ico')
-  const home = await site.visit('/')
+  const icon = await visit(site, '/favicon.svg')
+  const home = await visit(site, '/')
 
   expect(icon.status).toBe(200)
-  expect(home.find('link[rel="icon"][href="/favicon.ico"]')).toHaveLength(1)
+  expect(home.find('link[rel="icon"][href="/favicon.svg"]')).toHaveLength(1)
 })

@@ -1,15 +1,9 @@
 import { expect, it } from 'bun:test'
-import { bodyHtml } from 'kay/content'
-import { renderToString } from 'prunelle/server'
-import Embed from '../src/components/embed.kay'
-import Note from '../src/components/note.kay'
-import PostMeta from '../src/components/post-meta.kay'
-import Tab from '../src/components/tab.kay'
-import Toc from '../src/components/toc.kay'
 import { highlight } from '../src/highlight'
+import { render } from './components'
+import { devSite, visit } from './site'
 
-const heading = (depth: number, text: string) => ({ depth, id: text.toLowerCase(), text })
-const frontmatter = /^---\n[\s\S]*?\n---\n/
+const heading = (depth: number, text: string) => ({ level: depth, id: text.toLowerCase(), text })
 const code = /<(pre|code)\b[\s\S]*?<\/\1>/g
 // a capitalized tag left in the HTML, raw or escaped
 const componentLeft = /<[A-Z]|&lt;[A-Z]/
@@ -21,8 +15,8 @@ const chartRows = /^ {2}rows=\{(\[[\s\S]*?\n {2}\])\}$/m
 const oneLineComponent = /^<[A-Z]\w* .{100,}\/>$/m
 
 it('lists a long post\'s sections, and nothing for a short one', async () => {
-  const long = await renderToString(Toc, { headings: [heading(2, 'One'), heading(3, 'Inner'), heading(2, 'Two'), heading(2, 'Three'), heading(2, 'Four')] })
-  const short = await renderToString(Toc, { headings: [heading(2, 'One'), heading(2, 'Two'), heading(2, 'Three')] })
+  const long = await render('Toc', { headings: [heading(2, 'One'), heading(3, 'Inner'), heading(2, 'Two'), heading(2, 'Three'), heading(2, 'Four')] })
+  const short = await render('Toc', { headings: [heading(2, 'One'), heading(2, 'Two'), heading(2, 'Three')] })
 
   expect(long).toContain('<a href="#four">Four</a>')
   expect(long).not.toContain('Inner')
@@ -30,8 +24,8 @@ it('lists a long post\'s sections, and nothing for a short one', async () => {
 })
 
 it('shows a post\'s date, its update, its reading time and its tags', async () => {
-  const meta = await renderToString(PostMeta, { date: new Date('2026-10-09'), updated: new Date('2026-10-12'), minutes: 2, tags: ['kay'] })
-  const plain = await renderToString(PostMeta, { date: new Date('2026-10-09'), minutes: 2 })
+  const meta = await render('PostMeta', { date: new Date('2026-10-09'), updated: new Date('2026-10-12'), minutes: 2, tags: ['kay'] })
+  const plain = await render('PostMeta', { date: new Date('2026-10-09'), minutes: 2 })
 
   expect(meta).toContain('updated <time datetime="2026-10-12T00:00:00.000Z">Oct 12, 2026</time>')
   expect(meta).toContain('2 min read')
@@ -45,8 +39,8 @@ it('labels a code block with its language, and a plain one with none', () => {
 })
 
 it('ties a tab\'s label to its radio, checked only when asked', async () => {
-  const first = await renderToString(Tab, { group: 'component', label: 'SvelteKit', checked: true })
-  const other = await renderToString(Tab, { group: 'component', label: 'Astro' })
+  const first = await render('Tab', { group: 'component', label: 'SvelteKit', checked: true })
+  const other = await render('Tab', { group: 'component', label: 'Astro' })
 
   expect(first).toContain('name="component" id="component-sveltekit" checked')
   expect(first).toContain('<label class="tab-label" for="component-sveltekit">SvelteKit</label>')
@@ -54,24 +48,26 @@ it('ties a tab\'s label to its radio, checked only when asked', async () => {
 })
 
 it('folds a note under its title, closed until opened', async () => {
-  const html = await renderToString(Note, { title: 'How it was measured' })
+  const html = await render('Note', { title: 'How it was measured' })
 
   expect(html).toMatch(/<details class="note [^"]*">/)
   expect(html).toContain('<span>How it was measured</span></summary>')
 })
 
 it('frames a page lazily, named for screen readers', async () => {
-  const html = await renderToString(Embed, { src: '/llm-bench/bookshelf/books', title: 'The bookshelf' })
+  const html = await render('Embed', { src: '/llm-bench/bookshelf/books', title: 'The bookshelf' })
 
   expect(html).toContain('src="/llm-bench/bookshelf/books" title="The bookshelf" loading="lazy"')
 })
 
-// a component tag kay cannot read stays in the post as text, which kay check does not report
+// a component tag the markdown renderer cannot read stays in the post as text, which prunelle check does not report
 it('leaves no component of the posts as text', async () => {
   const left: string[] = []
 
   for (const path of new Bun.Glob('src/content/posts/*/*.md').scanSync()) {
-    const html = (await bodyHtml((await Bun.file(path).text()).replace(frontmatter, ''))).replace(code, '')
+    const [locale, file] = path.split('/').slice(-2) as [string, string]
+    const page = await visit(devSite, `${locale === 'en' ? '' : `/${locale}`}/posts/${file.replace('.md', '')}`)
+    const html = (page.find('article')[0]?.html ?? '').replace(code, '')
     const at = html.search(componentLeft)
 
     if (at !== -1) {

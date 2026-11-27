@@ -1,13 +1,12 @@
 import { expect, it } from 'bun:test'
-import { renderToString } from 'prunelle/server'
 import { benches } from '../src/benches'
-import BenchTable from '../src/components/bench-table.kay'
+import { render } from './components'
 
 const columns = ['kay', 'SolidJS', 'Svelte']
 const rows = [{ label: 'Swap rows', values: [2.3, 1.9, 1.9] }, { label: 'Select a row', values: [0.2, 0.3, 1] }]
 
 it('marks each row\'s best cells and gives the others their gap to it', async () => {
-  const html = await renderToString(BenchTable, { title: 'Table operations', unit: 'ms', columns, rows, bench: 'synthetic' })
+  const html = await render('BenchTable', { title: 'Table operations', unit: 'ms', columns, rows, bench: 'synthetic' })
 
   expect(html.match(/bg-accent\/20/g)).toHaveLength(3)
   expect(html).toContain('<span class="block text-xs text-muted">+21%</span>')
@@ -17,7 +16,7 @@ it('marks each row\'s best cells and gives the others their gap to it', async ()
 })
 
 it('heads a column per framework, in order, kay in bold', async () => {
-  const html = await renderToString(BenchTable, { title: 'Table operations', unit: 'ms', columns, rows })
+  const html = await render('BenchTable', { title: 'Table operations', unit: 'ms', columns, rows })
 
   expect(html.indexOf('>kay')).toBeLessThan(html.indexOf('>SolidJS'))
   expect(html.indexOf('>SolidJS')).toBeLessThan(html.indexOf('>Svelte'))
@@ -25,7 +24,7 @@ it('heads a column per framework, in order, kay in bold', async () => {
 })
 
 it('takes the highest as best when higher is better, in French too', async () => {
-  const html = await renderToString(BenchTable, { title: 'Rendu', unit: 'rendus/s', better: 'higher', columns: ['kay', 'Svelte'], rows: [{ label: 'Produits', values: [4000, 3000] }] }, { locale: 'fr' })
+  const html = await render('BenchTable', { title: 'Rendu', unit: 'rendus/s', better: 'higher', columns: ['kay', 'Svelte'], rows: [{ label: 'Produits', values: [4000, 3000] }] }, 'fr')
 
   expect(html).toContain('meilleur')
   expect(html).toContain('-25 %')
@@ -33,8 +32,8 @@ it('takes the highest as best when higher is better, in French too', async () =>
 })
 
 it('gives a row\'s values the same decimals, none when all are whole', async () => {
-  const html = await renderToString(BenchTable, { title: 'Table operations', unit: 'ms', columns: ['kay', 'Svelte'], rows: [{ label: 'Remove a row', values: [1.9, 2] }, { label: 'Create 10,000 rows', values: [228, 264] }] })
+  const html = await render('BenchTable', { title: 'Table operations', unit: 'ms', columns: ['kay', 'Svelte'], rows: [{ label: 'Remove a row', values: [1.9, 2] }, { label: 'Create 10,000 rows', values: [228, 264] }] })
 
-  expect(html).toContain('<span class="block">2.0</span>')
-  expect(html).toContain('<span class="block">264</span>')
+  expect(html).toMatch(/<span class="block ?">2\.0<\/span>/)
+  expect(html).toMatch(/<span class="block ?">264<\/span>/)
 })
