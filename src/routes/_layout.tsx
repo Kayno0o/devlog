@@ -1,5 +1,5 @@
-import type { KayChild } from 'kay'
-import { Head } from 'kay'
+import type { KayChild } from '@kayjs/kay'
+import { Head } from '@kayjs/kay'
 import { Header } from '../components/Header'
 import { localize, resolveLocale, richText, t } from '../i18n'
 

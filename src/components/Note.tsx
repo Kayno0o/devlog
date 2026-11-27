@@ -1,4 +1,4 @@
-import type { KayChild } from 'kay'
+import type { KayChild } from '@kayjs/kay'
 import { Icon } from '@kayjs/icons'
 import chevronRight from '~icons/tabler/chevron-right'
 

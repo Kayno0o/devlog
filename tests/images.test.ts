@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test'
-import { testSite } from 'kay/test'
+import { testSite } from '@kayjs/kay/test'
 
 // every post is a draft until published, which only dev shows
 const site = await testSite({ dev: true })

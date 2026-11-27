@@ -8,13 +8,13 @@
         "@fontsource/chakra-petch": "^5.3.0",
         "@fontsource/ibm-plex-sans": "^5.3.0",
         "@fontsource/jetbrains-mono": "^5.3.0",
-        "@kayjs/content": "2.0.0-beta.3",
-        "@kayjs/i18n": "2.0.0-beta.3",
-        "@kayjs/icons": "2.0.0-beta.3",
-        "@kayjs/images": "2.0.0-beta.3",
-        "@kayjs/seo": "2.0.0-beta.3",
-        "@kayjs/tailwind": "2.0.0-beta.3",
-        "kay": "npm:@kayjs/kay@2.0.0-beta.3",
+        "@kayjs/content": "2.0.0-beta.4",
+        "@kayjs/i18n": "2.0.0-beta.4",
+        "@kayjs/icons": "2.0.0-beta.4",
+        "@kayjs/images": "2.0.0-beta.4",
+        "@kayjs/kay": "2.0.0-beta.4",
+        "@kayjs/seo": "2.0.0-beta.4",
+        "@kayjs/tailwind": "2.0.0-beta.4",
         "shiki": "^4.5.0",
       },
       "devDependencies": {
@@ -42,19 +42,27 @@
 
     "@iconify/types": ["@iconify/types@2.0.0", "", {}, "sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg=="],
 
-    "@kayjs/content": ["@kayjs/content@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fcontent/-/2.0.0-beta.3/content-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-LfhtWsBYuCC+J/3pyqyg8rKelHRIk5v7WQIO1o4Es7NtNS8c+2zbmhDdB2LMkEMp7sGXprRw4WTgxkQ6uXrdPw=="],
+    "@joplin/turndown-plugin-gfm": ["@joplin/turndown-plugin-gfm@1.0.71", "", {}, "sha512-lzquxBhjG9ad6ykVsUYjs+lQc4Xmh3ob0n+oOUL5cvdQ2xUO0tsAAvIJ8Wm/+Pf59/4NNpmRa/zlbKeYP4XBrw=="],
 
-    "@kayjs/i18n": ["@kayjs/i18n@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fi18n/-/2.0.0-beta.3/i18n-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-II5QexCnwcKIQDZwV7eolL6ezTXhwqLPg6qGq+glxW1z64O4WD8Z+RniiBlxN8Tb1M/havsuYZLT44Am6Ejb/Q=="],
+    "@kayjs/content": ["@kayjs/content@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fcontent/-/2.0.0-beta.4/content-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-pmuD/5/41KJDIelcqdZ35vpw4nAW473NyUWspYjqu5cPToEflYQGRtoba/8o68jJNIAhMsY8iI5uRRd98Dipag=="],
 
-    "@kayjs/icons": ["@kayjs/icons@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ficons/-/2.0.0-beta.3/icons-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-KLgQ9tMV/jaAXHzdwIWbJVdDRX/xfLZcDNGfown4D0F8eC5ZaNevuydHrkRPmEz6JM6P0u67mYBkytWsUFlRXQ=="],
+    "@kayjs/i18n": ["@kayjs/i18n@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fi18n/-/2.0.0-beta.4/i18n-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-1toB+mfCqLdjvb9lm6hlk4AGBgvWv9aLpb/EBEvf/sLoXsHKyHD+m9EEZuI18ahZzTkdncvVqw/617HA+e//Ow=="],
 
-    "@kayjs/images": ["@kayjs/images@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fimages/-/2.0.0-beta.3/images-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-2Dh65gm5uPCBMy72h333aUrD7xV8wq47HVYWFTNaacpRhWS2H8Iim5g3KjYQTiAjSQ/dM/zF3FuNha5joKqx5A=="],
+    "@kayjs/icons": ["@kayjs/icons@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ficons/-/2.0.0-beta.4/icons-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-n2oqrbIwWpFU7UWFN5Mbzad5HRmFXXmzvbLdaVGfZFahw6jCkgWkH1N4LUK7RrQMBtJP+HtLv3NN3MeD+jJT0g=="],
 
-    "@kayjs/kay": ["@kayjs/kay@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fkay/-/2.0.0-beta.3/kay-2.0.0-beta.3.tgz", { "dependencies": { "oxc-parser": "^0.155.0" }, "bin": { "kay": "src/cli/index.ts" } }, "sha512-pbbpOYlbFfnvkIVh22juwG4WsolWVoXuVc1djLkr0sUft1vbxHAm6JAxUeUv+lf6fOsG7PRh07bN+Bmw13KW4g=="],
+    "@kayjs/images": ["@kayjs/images@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fimages/-/2.0.0-beta.4/images-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-s94fOx8/dgLqybXiEqtkUzcdIPMphqUuUUZltUxMIGmCRFy3ILtwvcEH/3Bbg86I0ESOWODU8iA5MXepHknZfg=="],
 
-    "@kayjs/seo": ["@kayjs/seo@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fseo/-/2.0.0-beta.3/seo-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-bCgEAp+1qx+nnsDipYnNDl/8QOOEfGTcNEoV4V8PY//7HtFMH44ZMu5+4bPe5/ey2veHJjrj3pY81oxCabjdJA=="],
+    "@kayjs/kay": ["@kayjs/kay@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fkay/-/2.0.0-beta.4/kay-2.0.0-beta.4.tgz", { "dependencies": { "@kaynooo/cli-kit": "^0.52.0", "oxc-parser": "^0.155.0" }, "peerDependencies": { "playwright-core": "^1.64.0" }, "bin": { "kay": "src/cli/index.ts" } }, "sha512-L426tM64XWY54Xk8Uwv9dGqNpAqEIzX3hJPZlSBmwL2J59nJZlkF9rQ5rPonWcgYfIbn1p00Ukg65vSYACmgQg=="],
 
-    "@kayjs/tailwind": ["@kayjs/tailwind@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ftailwind/-/2.0.0-beta.3/tailwind-2.0.0-beta.3.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.3" } }, "sha512-ZmA6RzGuCwxtgieuvGZpT027PLnk3F1rp+JITbeEjqjVoTC8tW5mZjyyKcxhRjcKBH++Oc7pfpC/tSXYMnbCqg=="],
+    "@kayjs/seo": ["@kayjs/seo@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fseo/-/2.0.0-beta.4/seo-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-G7TJ5VoWur71nl1+QaqOeaXdaa5jTjAGBDNJGiHisj6j+Dm+EDusg+QKV7CvEYizwM7CxWV3oya6I6qZIQ94Kw=="],
+
+    "@kayjs/tailwind": ["@kayjs/tailwind@2.0.0-beta.4", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Ftailwind/-/2.0.0-beta.4/tailwind-2.0.0-beta.4.tgz", { "peerDependencies": { "@kayjs/kay": "^2.0.0-beta.4" } }, "sha512-SS3vI5f8YkLkDc9BXONyY26F/cUmbV/aP2Na1sJBcDsnLRZdN0etfn4CwUh6fde2WV5iPlGMROMGzRTPOkUwGQ=="],
+
+    "@kaynooo/cli-kit": ["@kaynooo/cli-kit@0.52.0", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kaynooo%2Fcli-kit/-/0.52.0/cli-kit-0.52.0.tgz", { "dependencies": { "@kaynooo/utils": "3.1.0" }, "peerDependencies": { "@xterm/headless": ">=6.0.0" } }, "sha512-4/Uhsw6syMpjxNXSVI9hDlnRxrmdUcH+G8JqZqz+7IParJlDwI199Vujyzu+bW/ZjcjKRvRQ1KBCVmNFd8jiwg=="],
+
+    "@kaynooo/utils": ["@kaynooo/utils@3.1.0", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kaynooo%2Futils/-/3.1.0/utils-3.1.0.tgz", { "dependencies": { "uqr": "^0.1.3" }, "peerDependencies": { "@joplin/turndown-plugin-gfm": "^1.0.68", "turndown": "^7.2.5", "typescript": "^6.0.3" } }, "sha512-5Q9T4pmYx57wzBWpsUtfOnJVgoXH+2AMUmq8u3wOxp4Y2l6Uyn5iySN469TewyB5j9AR82k82R/tW1Zp8I8K0A=="],
+
+    "@mixmark-io/domino": ["@mixmark-io/domino@2.2.0", "", {}, "sha512-Y28PR25bHXUg88kCV7nivXrP2Nj2RueZ3/l/jdx6J9f8J4nsEGcgX0Qe6lt7Pa+J79+kPiJU3LguR6O/6zrLOw=="],
 
     "@oven/bun-darwin-aarch64": ["@oven/bun-darwin-aarch64@1.4.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-zW/hxwc8sJAILGwB5eTC4i48ouGXf0V4lrxmEOk3JIE6JkYVW1TZh1E2pIempqsezgW1sckTIIDudFON8bJ2Mw=="],
 
@@ -148,6 +156,8 @@
 
     "@ungap/structured-clone": ["@ungap/structured-clone@1.4.0", "", {}, "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ=="],
 
+    "@xterm/headless": ["@xterm/headless@6.0.0", "", {}, "sha512-5Yj1QINYCyzrZtf8OFIHi47iQtI+0qYFPHmouEfG8dHNxbZ9Tb9YGSuLcsEwj9Z+OL75GJqPyJbyoFer80a2Hw=="],
+
     "axe-core": ["axe-core@4.14.0", "", {}, "sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ=="],
 
     "bun": ["bun@1.4.4", "", { "optionalDependencies": { "@oven/bun-darwin-aarch64": "1.4.4", "@oven/bun-darwin-x64": "1.4.4", "@oven/bun-freebsd-aarch64": "1.4.4", "@oven/bun-freebsd-x64": "1.4.4", "@oven/bun-linux-aarch64": "1.4.4", "@oven/bun-linux-aarch64-android": "1.4.4", "@oven/bun-linux-aarch64-musl": "1.4.4", "@oven/bun-linux-x64": "1.4.4", "@oven/bun-linux-x64-android": "1.4.4", "@oven/bun-linux-x64-musl": "1.4.4", "@oven/bun-windows-aarch64": "1.4.4", "@oven/bun-windows-x64": "1.4.4" }, "os": [ "!aix", "!sunos", "!openbsd", ], "cpu": [ "x64", "arm64", ], "hasInstallScript": true, "bin": { "bun": "bin/bun.exe", "bunx": "bin/bunx.exe" } }, "sha512-hj0ASdG6PNjLZGFAXktWb3Uaj/dcv/1wCsIttoEXADNIQBsGjTr+5uLKYbrDkuc7NT0Tkj4yPIqJI2jDxXdvVg=="],
@@ -173,8 +183,6 @@
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
 
     "html-void-elements": ["html-void-elements@3.0.0", "", {}, "sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg=="],
-
-    "kay": ["@kayjs/kay@2.0.0-beta.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40kayjs%2Fkay/-/2.0.0-beta.3/kay-2.0.0-beta.3.tgz", { "dependencies": { "oxc-parser": "^0.155.0" }, "bin": { "kay": "src/cli/index.ts" } }, "sha512-pbbpOYlbFfnvkIVh22juwG4WsolWVoXuVc1djLkr0sUft1vbxHAm6JAxUeUv+lf6fOsG7PRh07bN+Bmw13KW4g=="],
 
     "mdast-util-to-hast": ["mdast-util-to-hast@13.2.1", "", { "dependencies": { "@types/hast": "^3.0.0", "@types/mdast": "^4.0.0", "@ungap/structured-clone": "^1.0.0", "devlop": "^1.0.0", "micromark-util-sanitize-uri": "^2.0.0", "trim-lines": "^3.0.0", "unist-util-position": "^5.0.0", "unist-util-visit": "^5.0.0", "vfile": "^6.0.0" } }, "sha512-cctsq2wp5vTsLIcaymblUriiTcZd0CwWtCbLvrOzYCDZoWyMNV8sZ7krj09FSnsiJi3WVsHLM4k6Dq/yaPyCXA=="],
 
@@ -214,6 +222,8 @@
 
     "trim-lines": ["trim-lines@3.0.1", "", {}, "sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg=="],
 
+    "turndown": ["turndown@7.2.5", "", { "dependencies": { "@mixmark-io/domino": "^2.2.0" } }, "sha512-EKZvCCFHh8sWttpAMs10U6niZFJ2cpz8LkCPlylxoG4JcHF50J7EHnnBW3AY1qXtUMu7kDjCp7dnggB1sIbqEQ=="],
+
     "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
@@ -227,6 +237,8 @@
     "unist-util-visit": ["unist-util-visit@5.1.0", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0", "unist-util-visit-parents": "^6.0.0" } }, "sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg=="],
 
     "unist-util-visit-parents": ["unist-util-visit-parents@6.0.2", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0" } }, "sha512-goh1s1TBrqSqukSc8wrjwWhL0hiJxgA8m4kFxGlQ+8FYQ3C/m11FcTs4YYem7V664AhHVvgoQLk890Ssdsr2IQ=="],
+
+    "uqr": ["uqr@0.1.3", "", {}, "sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA=="],
 
     "vfile": ["vfile@6.0.3", "", { "dependencies": { "@types/unist": "^3.0.0", "vfile-message": "^4.0.0" } }, "sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q=="],
 

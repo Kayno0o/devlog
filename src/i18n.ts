@@ -1,4 +1,4 @@
-import type { KayChild } from 'kay'
+import type { KayChild } from '@kayjs/kay'
 import { formatDate as formatLocaleDate, formatNumber as formatLocaleNumber, localizePath } from '@kayjs/i18n'
 import en from './messages/en'
 import fr from './messages/fr'

@@ -1,6 +1,6 @@
 import { expect, it } from 'bun:test'
-import { renderToString } from 'kay/server'
-import { testSite } from 'kay/test'
+import { renderToString } from '@kayjs/kay/server'
+import { testSite } from '@kayjs/kay/test'
 import { benches } from '../src/benches'
 import BarChart from '../src/components/bar-chart.kay'
 import PostMeta from '../src/components/post-meta.kay'

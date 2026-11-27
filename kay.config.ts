@@ -1,11 +1,11 @@
 import process from 'node:process'
-import { contentPlugin } from '@kayjs/content'
+import { content } from '@kayjs/content'
 import { i18n } from '@kayjs/i18n'
-import { icons } from '@kayjs/icons'
+import { icons } from '@kayjs/icons/plugin'
 import { images } from '@kayjs/images'
 import { seo } from '@kayjs/seo'
 import { tailwind } from '@kayjs/tailwind'
-import { defineConfig } from 'kay/server'
+import { defineConfig } from '@kayjs/kay/config'
 import { posts } from './src/content'
 import { DEFAULT_LOCALE, LOCALES, MESSAGES } from './src/i18n'
 import { pageWeight } from './src/page-weight'
@@ -35,7 +35,7 @@ export default defineConfig({
       messages: MESSAGES,
       site: SITE,
     }),
-    contentPlugin({
+    content({
       feeds: [
         {
           path: '/rss.xml',

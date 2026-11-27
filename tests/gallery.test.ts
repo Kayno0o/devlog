@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test'
-import { testSite } from 'kay/test'
+import { testSite } from '@kayjs/kay/test'
 
 // the Herdr post is a draft with three images, which only dev shows
 const site = await testSite({ browser: true, dev: true })

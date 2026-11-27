@@ -1,6 +1,6 @@
 import { expect, it } from 'bun:test'
 import { bodyHtml } from 'kay/content'
-import { renderToString } from 'kay/server'
+import { renderToString } from '@kayjs/kay/server'
 import Embed from '../src/components/embed.kay'
 import Note from '../src/components/note.kay'
 import PostMeta from '../src/components/post-meta.kay'

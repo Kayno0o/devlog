@@ -1,5 +1,5 @@
 import type { IconData } from '@kayjs/icons'
-import type { KayChild } from 'kay'
+import type { KayChild } from '@kayjs/kay'
 import { Icon } from '@kayjs/icons'
 
 export function IconLink({ href, icon, image, children }: {
