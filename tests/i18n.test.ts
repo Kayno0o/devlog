@@ -1,5 +1,4 @@
 import { expect, it } from 'bun:test'
-import config from '../prunelle.config'
 import { benches } from '../src/benches'
 import { render } from './components'
 import { site, visit } from './site'
@@ -45,16 +44,14 @@ it('opens every link of the French about page on its icon', async () => {
 })
 
 it('writes a feed per language', async () => {
-  const emitted = new Map<string, string>()
-  const contentPlugin = config.plugins?.find(plugin => plugin.name === '@prunellejs/content')
+  const english = await (await site.get('/rss.xml')).text()
+  const french = await (await site.get('/fr/rss.xml')).text()
 
-  // A running server rewrites /fr/rss.xml to /rss.xml before routing, so the French feed is read as the build writes it for the static deploy: kaynooo/prunelle#48
-  await contentPlugin?.build?.({ site: 'https://log.kaynooo.fr', emitPublic: (path: string, body: string | Uint8Array) => emitted.set(path, String(body)) } as never)
-  const feed = emitted.get('fr/rss.xml') ?? ''
-
-  expect(feed).toContain('<title>devlog</title>')
-  expect(feed).toContain('<description>Notes sur la construction de kay')
-  expect(feed).toMatch(/<link>https:\/\/log\.kaynooo\.fr\/fr\/posts\/[^<]+<\/link>/)
+  expect(english).toContain('<description>Notes on building kay')
+  expect(english).toMatch(/<link>https:\/\/log\.kaynooo\.fr\/posts\/[^<]+<\/link>/)
+  expect(french).toContain('<title>devlog</title>')
+  expect(french).toContain('<description>Notes sur la construction de kay')
+  expect(french).toMatch(/<link>https:\/\/log\.kaynooo\.fr\/fr\/posts\/[^<]+<\/link>/)
 })
 
 it('writes a post\'s dates, reading time and chart in French', async () => {

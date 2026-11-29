@@ -8,13 +8,13 @@
         "@fontsource/chakra-petch": "^5.3.0",
         "@fontsource/ibm-plex-sans": "^5.3.0",
         "@fontsource/jetbrains-mono": "^5.3.0",
-        "@prunellejs/content": "^0.1.1",
-        "@prunellejs/i18n": "^0.1.1",
-        "@prunellejs/icons": "^0.1.1",
-        "@prunellejs/images": "^0.1.1",
-        "@prunellejs/seo": "^0.1.1",
-        "@prunellejs/tailwind": "^0.1.1",
-        "prunelle": "^0.1.1",
+        "@prunellejs/content": "^0.5.3",
+        "@prunellejs/i18n": "^0.5.3",
+        "@prunellejs/icons": "^0.5.3",
+        "@prunellejs/images": "^0.5.3",
+        "@prunellejs/seo": "^0.5.3",
+        "@prunellejs/tailwind": "^0.5.3",
+        "prunelle": "https://git.kaynooo.fr/api/packages/kaynooo/npm/prunelle/-/0.5.3/prunelle-0.5.3.tgz",
         "shiki": "^4.5.0",
       },
       "devDependencies": {
@@ -165,17 +165,17 @@
 
     "@pkgr/core": ["@pkgr/core@0.3.6", "", {}, "sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA=="],
 
-    "@prunellejs/content": ["@prunellejs/content@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-3Wru4SNRMWj/+uSXl6BBIyJiXwm5NXL+CVLVUs43jN1CtS4CskZLUQLlKCYKjftPVI5T4HxjmDe1e18IzVRaIg=="],
+    "@prunellejs/content": ["@prunellejs/content@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Fcontent/-/0.5.3/content-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-qcFA5DoCyKzpWjyKRFWK7mbdEJIBHS1LgDK9W9Q2/6nWY+rqCcRBWz4xbYtstki9Ors/wphqzAvZ3xEDTwUfyw=="],
 
-    "@prunellejs/i18n": ["@prunellejs/i18n@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-1sR8ZQHzwxC6/cTMWSt5zWqwqLfrQaGcUXw1Q7Psjbm6Ur6Hi5BmFjVFBqQtiIdGMqZUfzFOlbXnaa3RN7miCQ=="],
+    "@prunellejs/i18n": ["@prunellejs/i18n@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Fi18n/-/0.5.3/i18n-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-uldX1u1Rr/FXMRd5HaZu+CmbOblVUUNaUKTSwHAEtxHqSnnarnH1suYbq9Erh2BCVnhQUUMaWV6H2CXSpD7ObQ=="],
 
-    "@prunellejs/icons": ["@prunellejs/icons@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-K63TxqQeWg9bF6KhTP4MQnzPHlZeZBz0lYJ7bl/8sv9VELTJEnqTCgV6EFtMmmGm+oVntJNLsvU8k88qdGtIVg=="],
+    "@prunellejs/icons": ["@prunellejs/icons@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Ficons/-/0.5.3/icons-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-D8TlMkCqubgNcUtBvjY9ePTH/mqTzznX74ZpWXZjQmBcRcVtL3+2XaLe/aQwHy1Eb1qBeljoW1/cE4GUTOznIQ=="],
 
-    "@prunellejs/images": ["@prunellejs/images@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-WEHoNowJaPzFVyBYQhObAWRGIcL/GbXEwDeHoa0SSEoAJB2gC4KZhwJK0aqU+fCDu5W3WO0Scb3Jkji0IA4dXQ=="],
+    "@prunellejs/images": ["@prunellejs/images@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Fimages/-/0.5.3/images-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-5ElJNZF69nyohO5YBWkkHi7BdT/RQnuqnZ4FaPLabhpKAAEpdqsEvs0joWI9FYp2Biwp/u6nIbTEW+ZYm5mv9g=="],
 
-    "@prunellejs/seo": ["@prunellejs/seo@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-UxhpeEmvFTglwKu2+y728b5nbJUQmlYevSkv1waL9dHEjXYIqWveawV3AQvSA0Nssg4c8TdjlBCeWP8EPE1AOw=="],
+    "@prunellejs/seo": ["@prunellejs/seo@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Fseo/-/0.5.3/seo-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-kUCTfY8Qox7WcKTVCfIiP3pzoMMS1TiGAcGBPY2hdRVWwsk1bCwdG4u8vP7vI3E4NQTUYJpO4YB91SzMnyvRtA=="],
 
-    "@prunellejs/tailwind": ["@prunellejs/tailwind@0.1.1", "", { "peerDependencies": { "prunelle": "^0.1.1" } }, "sha512-vOi9wVlWz7YcSMSR+zmTgZk3x6S2XW8re5T11kl9ZfbtoacBMJN7qlsyfhMF77bPIeA1ioBrTUZJJqRZmIAWNg=="],
+    "@prunellejs/tailwind": ["@prunellejs/tailwind@0.5.3", "https://git.kaynooo.fr/api/packages/kaynooo/npm/%40prunellejs%2Ftailwind/-/0.5.3/tailwind-0.5.3.tgz", { "peerDependencies": { "prunelle": "^0.5.3" } }, "sha512-IfLNKCx7pZKHiFYf7rBt4mbOD8C6ek/fzXVsQ7QflwN7pXnz9tE1ouw1/38/MIlhgPjTbZZysR1MhHybuI+qDw=="],
 
     "@shikijs/core": ["@shikijs/core@4.5.0", "", { "dependencies": { "@shikijs/primitive": "4.5.0", "@shikijs/types": "4.5.0", "@shikijs/vscode-textmate": "^10.0.2", "@types/hast": "^3.0.5", "hast-util-to-html": "^9.0.5" } }, "sha512-6CIgwq+bt2JZ3OSjb/nBkkwEf/CfpHcbam+Mg5Pllco7HAGRQ2/EFhZrrJtbyNTgKwknfVS+llsXGygiDGwJWw=="],
 
@@ -531,7 +531,7 @@
 
     "property-information": ["property-information@7.2.0", "", {}, "sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg=="],
 
-    "prunelle": ["prunelle@0.1.1", "", { "dependencies": { "@kaynooo/cli-kit": "^0.52.0", "oxc-parser": "^0.155.0" }, "peerDependencies": { "playwright-core": "^1.64.0" }, "optionalPeers": ["playwright-core"], "bin": { "prunelle": "src/cli/index.ts" } }, "sha512-l6oJY16KooAqkaxaKSZo2cmNCw4LKWB1Z+JClIVNsu4XphC87B+fQyvubK7X8ZWKTK7Au9z3lWqCQQTzS+mdMA=="],
+    "prunelle": ["prunelle@https://git.kaynooo.fr/api/packages/kaynooo/npm/prunelle/-/0.5.3/prunelle-0.5.3.tgz", { "dependencies": { "@kaynooo/cli-kit": "^0.52.0", "oxc-parser": "^0.155.0" }, "peerDependencies": { "axe-core": "^4.14.0", "playwright-core": "^1.64.0" }, "optionalPeers": ["axe-core", "playwright-core"], "bin": { "prunelle": "./src/cli/index.ts" } }, "sha512-7SZcyzBIQcZcDVIzSGigPqE37uTwEnzERig5I+1rWdGbkOeUBrGmPpMMPa23FhZw40khxhja37VDmkYL66dohQ=="],
 
     "punycode": ["punycode@2.3.1", "", {}, "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="],
 
