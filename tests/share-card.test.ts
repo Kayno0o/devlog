@@ -33,3 +33,17 @@ it.skipIf(unreadable)('draws a kay post\'s share card on the kay banner', async 
   expect(await hasBanner('/posts/introducing-kay')).toBe(true)
   expect(await hasBanner('/posts/five-frameworks')).toBe(false)
 })
+
+it('gives every page outside the posts a share card of its own, served by the site', async () => {
+  const cards = new Set<string>()
+
+  for (const path of ['/', '/about', '/legal', '/fr', '/fr/about', '/fr/legal']) {
+    const card = (await visit(site, path)).meta('og:image')
+
+    expect(card, path).toBeString()
+    expect((await site.get(new URL(card ?? '', 'http://localhost').pathname)).status, path).toBe(200)
+    cards.add(card ?? '')
+  }
+
+  expect(cards.size).toBe(6)
+})

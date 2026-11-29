@@ -1,3 +1,4 @@
+import { shareCard } from '@prunellejs/images'
 import { Head } from 'prunelle'
 import { resolveLocale, richText, t } from '../i18n'
 
@@ -11,6 +12,7 @@ export default function LegalPage({ locals }: { locals?: { locale?: string } }) 
       <Head>
         <title>{t(locale, 'legal.title')}</title>
         <meta name="description" content={t(locale, 'legal.description')} />
+        <meta property="og:image" content={shareCard({ title: t(locale, 'legal.title') })} />
       </Head>
       <h1 class="mb-10 border-b border-border pb-8 font-display text-4xl leading-tight font-semibold sm:text-5xl">
         {t(locale, 'legal.title')}

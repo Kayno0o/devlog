@@ -1,6 +1,7 @@
 import type { ContentEntry } from '@prunellejs/content'
 import type { RequestContext } from 'prunelle/server'
 import type { PostMetaData } from '../content'
+import { shareCard } from '@prunellejs/images'
 import { Head } from 'prunelle'
 import github from '~icons/simple-icons/github'
 import { IconLink } from '../components/IconLink'
@@ -23,6 +24,7 @@ export default function HomePage({ data }: { data: { locale: string, entries: Co
     <div class="mx-auto max-w-6xl">
       <Head>
         <title>{t(locale, 'home.title')}</title>
+        <meta property="og:image" content={shareCard({ title: t(locale, 'home.title') })} />
       </Head>
       <section class="mb-14 flex items-center justify-between gap-10">
         <div class="flex max-w-2xl flex-col gap-4">
