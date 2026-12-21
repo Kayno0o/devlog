@@ -84,6 +84,7 @@ export const postSchema: StandardSchemaV1<unknown, PostMetaData> = {
 
 export const posts = defineCollection<PostMetaData>({
   dir: 'src/content/posts',
+  linkPrefix: '/posts',
   localized: true,
   defaultLocale: 'en',
   schema: postSchema,

@@ -1,11 +1,12 @@
-import { shareCard } from '@prunellejs/images'
+import type { PageProps } from 'prunelle'
+import { shareCard } from '@prunellejs/images/plugin'
 import { Head } from 'prunelle'
 import { resolveLocale, richText, t } from '../i18n'
 
 export const prerender = true
 
-export default function LegalPage({ locals }: { locals?: { locale?: string } }) {
-  const locale = resolveLocale(locals?.locale)
+export default function LegalPage({ locals }: PageProps) {
+  const locale = resolveLocale(locals.locale)
 
   return (
     <article class="mx-auto max-w-2xl">

@@ -7,3 +7,4 @@ dist
 
 # LLM benchmark: fetched docs and agent workspaces
 bench/llm/starters/*/docs/
+src/prunelle-*.d.ts

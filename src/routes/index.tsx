@@ -1,7 +1,5 @@
-import type { ContentEntry } from '@prunellejs/content'
-import type { RequestContext } from 'prunelle/server'
-import type { PostMetaData } from '../content'
-import { shareCard } from '@prunellejs/images'
+import type { PageProps, RouteContext } from 'prunelle'
+import { shareCard } from '@prunellejs/images/plugin'
 import { Head } from 'prunelle'
 import github from '~icons/simple-icons/github'
 import { IconLink } from '../components/IconLink'
@@ -11,13 +9,13 @@ import { formatDate, resolveLocale, richText, t } from '../i18n'
 
 export const prerender = true
 
-export function load(ctx: RequestContext): { locale: string, entries: ContentEntry<PostMetaData>[] } {
+export function load(ctx: RouteContext<'/'>) {
   const locale = resolveLocale(ctx.locals.locale)
 
   return { locale, entries: posts.all(locale) }
 }
 
-export default function HomePage({ data }: { data: { locale: string, entries: ContentEntry<PostMetaData>[] } }) {
+export default function HomePage({ data }: PageProps<typeof load>) {
   const { locale, entries } = data
 
   return (
@@ -64,7 +62,7 @@ export default function HomePage({ data }: { data: { locale: string, entries: Co
                 <span class="timeline-rail">
                   <span class={post.data.tags.includes('kay') ? 'timeline-node timeline-node-kay' : 'timeline-node'} />
                 </span>
-                <a class="timeline-post group" href={`/posts/${post.slug}`}>
+                <a class="timeline-post group" href={post.url}>
                   <h3 class="font-display text-2xl leading-tight font-semibold group-hover:underline group-hover:decoration-accent">
                     {post.data.title}
                   </h3>

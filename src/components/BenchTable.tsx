@@ -46,6 +46,7 @@ export function BenchTable({
       </figcaption>
       <div class="overflow-x-auto">
         <table class="w-full text-sm tabular-nums">
+          <caption class="sr-only">{title}</caption>
           <thead>
             <tr>
               <th class="sticky left-0 bg-surface" scope="col">

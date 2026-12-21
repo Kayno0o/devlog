@@ -45,7 +45,7 @@ export function BarChart({
 
     return row.note === undefined ? label : `${label} (${row.note})`
   }
-  const opensGroup = (i: number) => rows[i]?.group !== undefined && rows[i]?.group !== rows[i - 1]?.group
+  const opensGroup = (i: number) => rows[i]?.group !== undefined && rows[i].group !== rows[i - 1]?.group
   const high = (row: Row) => row.range?.[1] ?? row.value
   const max = Math.max(...rows.map(high))
   const tint = (row: Row) => {
@@ -113,6 +113,7 @@ export function BarChart({
       </div>
       <div class="sr-only">
         <table>
+          <caption>{title}</caption>
           <thead>
             <tr>
               <th scope="col">{t(locale, 'chart.name')}</th>

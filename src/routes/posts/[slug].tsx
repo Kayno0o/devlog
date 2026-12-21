@@ -1,10 +1,9 @@
-import type { ContentEntry } from '@prunellejs/content'
-import type { RequestContext } from 'prunelle/server'
-import type { PostMetaData } from '../../content'
+import type { PageProps, RouteContext } from 'prunelle'
 import { join, relative } from 'node:path'
 import { Icon } from '@prunellejs/icons'
-import { shareCard } from '@prunellejs/images'
+import { shareCard } from '@prunellejs/images/plugin'
 import { Head } from 'prunelle'
+import { notFound } from 'prunelle/server'
 import arrowLeft from '~icons/tabler/arrow-left'
 import arrowRight from '~icons/tabler/arrow-right'
 import pencil from '~icons/tabler/pencil'
@@ -17,22 +16,15 @@ import { resolveLocale, t } from '../../i18n'
 export const prerender = true
 
 export function paths(): string[] {
-  return posts.paths('/posts', 'en')
+  return posts.paths()
 }
 
-interface PostPageData {
-  locale: string
-  post: ContentEntry<PostMetaData>
-  ogImage: string
-  relFile: string
-}
-
-export async function load(ctx: RequestContext): Promise<PostPageData | Response> {
+export async function load(ctx: RouteContext<'/posts/[slug]'>) {
   const locale = resolveLocale(ctx.locals.locale)
-  const post = posts.get(ctx.params.slug ?? '', locale)
+  const post = posts.get(ctx.params.slug, locale)
 
   if (!post)
-    return new Response('Post not found', { status: 404 })
+    return notFound()
 
   await post.render()
   const cardImage = post.data.tags.includes('kay') ? join(PROJECT_ROOT, 'src/kay-card.svg') : undefined
@@ -42,7 +34,7 @@ export async function load(ctx: RequestContext): Promise<PostPageData | Response
   return { locale, post, ogImage, relFile }
 }
 
-export default function PostPage({ data }: { data: PostPageData }) {
+export default function PostPage({ data }: PageProps<typeof load>) {
   const { locale, post, ogImage, relFile } = data
 
   return (

@@ -1,14 +1,10 @@
-import type { PrunelleChild } from 'prunelle'
+import type { LayoutProps } from 'prunelle'
 import { Head } from 'prunelle'
 import { Header } from '../components/Header'
 import { localize, resolveLocale, richText, t } from '../i18n'
 
-export default function Layout({ children, locals, url }: {
-  children: PrunelleChild
-  locals?: { locale?: string }
-  url: URL
-}) {
-  const locale = resolveLocale(locals?.locale)
+export default function Layout({ children, locals, url }: LayoutProps) {
+  const locale = resolveLocale(locals.locale)
 
   return (
     <>
